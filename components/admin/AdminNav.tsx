@@ -23,12 +23,12 @@ export function AdminNav({ newPlans }: { newPlans: number }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors ${
-              active ? "border-burgundy bg-burgundy text-bg" : "border-line bg-card text-ink hover:border-gold"
+              active ? "border-rose bg-rose text-white" : "border-line bg-card text-ink hover:border-rose"
             }`}
           >
             {label}
             {href === "/admin/plans" && newPlans > 0 && (
-              <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-gold text-ink" : "bg-blush text-burgundy"}`}>
+              <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-white text-rose-ink" : "bg-petal text-rose-ink"}`}>
                 {newPlans}
               </span>
             )}

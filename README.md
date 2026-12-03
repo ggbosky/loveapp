@@ -29,6 +29,8 @@ TCP driver `pg`, v produkci bezstavový HTTP driver `@neondatabase/serverless`.
 | --- | --- |
 | `DATABASE_URL` | Connection string z Neonu (pooled, `sslmode=require`) |
 | `ADMIN_PASSWORD` | Heslo do `/admin` – dlouhé a náhodné |
+| `NTFY_TOPIC` | Volitelné: upozornění na telefon (aplikace **ntfy**), když přibude nové rande. Zvolte dlouhý náhodný název tématu a v aplikaci ntfy se k němu přihlaste. |
+| `APP_URL` | Volitelné: adresa aplikace, aby upozornění otevřelo rovnou administraci |
 
 Tajné hodnoty patří jen do `.env.local` (je v `.gitignore`) a do Vercel Environment Variables.
 

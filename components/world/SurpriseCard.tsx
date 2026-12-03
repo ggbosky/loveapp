@@ -16,9 +16,9 @@ export function SurpriseCard({ surprise }: { surprise: PublicSurprise }) {
             <LockIcon size={22} />
           </span>
           <div className="min-w-0">
-            <h2 className="font-serif text-xl leading-snug text-ink/80">{surprise.title}</h2>
+            <h2 className="font-display font-semibold text-xl leading-snug text-ink/80">{surprise.title}</h2>
             {surprise.hint && <p className="mt-1 text-sm text-muted">{surprise.hint}</p>}
-            <p className="mt-2 text-xs font-semibold text-gold-ink tabular-nums">
+            <p className="mt-2 text-xs font-semibold text-rose-ink tabular-nums">
               {surprise.unlockDate ? `Otevře se ${formatDate(surprise.unlockDate)}` : "Otevře se, až přijde ten správný čas"}
             </p>
           </div>
@@ -30,7 +30,7 @@ export function SurpriseCard({ surprise }: { surprise: PublicSurprise }) {
   return (
     <article
       className={`overflow-hidden rounded-[1.5rem] border transition-colors duration-500 ${
-        open ? "border-gold/60 bg-card shadow-[var(--shadow-lift)]" : "border-line bg-card shadow-[var(--shadow-soft)]"
+        open ? "border-rose/60 bg-card shadow-[var(--shadow-lift)]" : "border-line bg-card shadow-[var(--shadow-soft)]"
       }`}
     >
       <button
@@ -41,13 +41,13 @@ export function SurpriseCard({ surprise }: { surprise: PublicSurprise }) {
       >
         <span
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition-colors duration-500 ${
-            open ? "bg-burgundy text-gold" : "bg-blush text-burgundy"
+            open ? "bg-rose text-white" : "bg-petal text-rose-ink"
           }`}
         >
           {open ? <SparkleIcon size={22} /> : <GiftIcon size={22} />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-serif text-xl leading-snug">{surprise.title}</span>
+          <span className="block font-display font-semibold text-xl leading-snug">{surprise.title}</span>
           <span className="mt-0.5 block text-sm text-muted">{open ? "Klepnutím zavřeš" : "Klepni a otevři"}</span>
         </span>
       </button>
@@ -57,8 +57,8 @@ export function SurpriseCard({ surprise }: { surprise: PublicSurprise }) {
         }`}
       >
         <div className="overflow-hidden">
-          <div className="mx-5 mb-5 rounded-2xl bg-blush/50 px-5 py-4">
-            <p className="font-serif text-[1.25rem] leading-snug whitespace-pre-line text-ink italic">{surprise.content}</p>
+          <div className="mx-5 mb-5 rounded-2xl bg-petal/50 px-5 py-4">
+            <p className="font-display font-semibold text-[1.25rem] leading-snug whitespace-pre-line text-ink">{surprise.content}</p>
           </div>
         </div>
       </div>

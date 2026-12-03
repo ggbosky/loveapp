@@ -28,7 +28,7 @@ export default async function AdminHomePage() {
             key={s.label}
             href={s.href}
             className={`rounded-[1.25rem] border p-4 transition-colors ${
-              s.highlight ? "border-gold bg-blush/50" : "border-line bg-card hover:border-gold"
+              s.highlight ? "border-rose bg-petal/50" : "border-line bg-card hover:border-rose"
             }`}
           >
             <p className="text-3xl font-medium tabular-nums">{s.value}</p>

@@ -6,10 +6,13 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FAF6F0" }}>
-        <svg width="112" height="112" viewBox="0 0 64 64">
-          <path d="M32 50s-17-10.2-17-22.4C15 21.2 19.6 17 25 17c3.2 0 5.6 1.6 7 3.9 1.4-2.3 3.8-3.9 7-3.9 5.4 0 10 4.2 10 10.6C49 39.8 32 50 32 50z" fill="#6E2634" />
-          <path d="M24.5 22.5c-2.6.4-4.5 2.6-4.5 5.4" stroke="#C69C6D" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FDE6EC" }}>
+        <svg width="120" height="112" viewBox="0 0 120 112">
+          <path
+            d="M60 106C60 106 6 74 6 37 6 18 20 5 37 5 47.5 5 55.5 10.5 60 19 64.5 10.5 72.5 5 83 5 100 5 114 18 114 37 114 74 60 106 60 106Z"
+            fill="#F5212F"
+          />
+          <ellipse cx="34" cy="26" rx="16" ry="10" transform="rotate(-28 34 26)" fill="#ffffff" fillOpacity="0.45" />
         </svg>
       </div>
     ),

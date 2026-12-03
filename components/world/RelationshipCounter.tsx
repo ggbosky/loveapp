@@ -1,72 +1,88 @@
 import { type RelationshipStats } from "@/lib/dates";
-import { dny, formatDate, mesice, monthLabel, zaDni } from "@/lib/format";
+import { dny, formatDate, mesice } from "@/lib/format";
+import { MiniHeart } from "@/components/Heart";
 
 type Props = { stats: RelationshipStats; startDate: string };
 
+/** Kroužek jako v aplikaci Aktivita – postup k dalšímu společnému měsíci. */
+function ProgressRing({ progress, days }: { progress: number; days: number }) {
+  const r = 46;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative h-[118px] w-[118px] shrink-0">
+      <svg viewBox="0 0 110 110" className="h-full w-full -rotate-90" aria-hidden>
+        <circle cx="55" cy="55" r={r} fill="none" stroke="#FFE1E8" strokeWidth="11" />
+        <circle
+          cx="55"
+          cy="55"
+          r={r}
+          fill="none"
+          stroke="url(#ring)"
+          strokeWidth="11"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - Math.max(0.03, progress))}
+          className="transition-[stroke-dashoffset] duration-1000 ease-out"
+        />
+        <defs>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FF6B8B" />
+            <stop offset="1" stopColor="#FF2D55" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        {days === 0 ? (
+          <MiniHeart size={30} className="text-heart animate-breathe" />
+        ) : (
+          <>
+            <span className="font-display text-[1.75rem] leading-none font-extrabold tabular-nums">{days}</span>
+            <span className="mt-0.5 text-xs font-semibold text-muted">{dny(days)}</span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function RelationshipCounter({ stats, startDate }: Props) {
   if (!stats.started) {
-    const days = stats.daysToNextMonth;
     return (
       <section className="card animate-rise p-6 text-center" aria-label="Počítadlo">
         <p className="eyebrow">Náš začátek</p>
-        <p className="mt-3 font-serif text-3xl">Začínáme {zaDni(days)}</p>
+        <p className="mt-2 font-display text-3xl font-bold">
+          Začínáme za <span className="tabular-nums">{stats.daysToNextMonth}</span> {dny(stats.daysToNextMonth)}
+        </p>
         <p className="mt-2 text-sm text-muted tabular-nums">{formatDate(startDate)}</p>
       </section>
     );
   }
 
-  const nextLabel =
-    stats.daysToNextMonth === 0
-      ? "Dnes slavíme"
-      : `Další společný měsíc ${zaDni(stats.daysToNextMonth)}`;
-
   return (
-    <section className="card animate-rise overflow-hidden" aria-label="Kolik jsme spolu">
-      <div className="px-6 pt-6 pb-5">
-        <p className="eyebrow">Spolu už</p>
-        <div className="mt-2 flex items-baseline gap-2.5">
-          <span className="font-sans text-[4.25rem] leading-none font-light tracking-tight text-ink tabular-nums">
-            {stats.daysTogether}
-          </span>
-          <span className="font-serif text-2xl text-muted italic">{dny(stats.daysTogether)}</span>
+    <section className="card animate-rise p-5" aria-label="Kolik jsme spolu">
+      <div className="flex items-center gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow">Spolu od <span className="tabular-nums">{formatDate(startDate)}</span></p>
+          <p className="mt-1 font-display leading-none">
+            <span className="text-[3.75rem] font-extrabold tracking-tight tabular-nums">{stats.daysTogether}</span>
+            <span className="ml-1.5 text-2xl font-bold text-rose">{dny(stats.daysTogether)}</span>
+          </p>
+          <p className="mt-2 text-[0.9375rem] font-medium text-muted tabular-nums">
+            {stats.fullMonths} {mesice(stats.fullMonths)} a {stats.extraDays} {dny(stats.extraDays)}
+          </p>
         </div>
-        <p className="mt-3 text-[0.9375rem] text-muted tabular-nums">
-          {stats.fullMonths} {mesice(stats.fullMonths)} a {stats.extraDays} {dny(stats.extraDays)}
-        </p>
+        <ProgressRing progress={stats.monthProgress} days={stats.daysToNextMonth} />
       </div>
 
-      <dl className="grid grid-cols-2 border-y border-line bg-surface/50">
-        <div className="border-r border-line px-6 py-4">
-          <dt className="text-xs text-muted">Celé měsíce</dt>
-          <dd className="mt-0.5 text-2xl font-medium tabular-nums">{stats.fullMonths}</dd>
-        </div>
-        <div className="px-6 py-4">
-          <dt className="text-xs text-muted">Začátek vztahu</dt>
-          <dd className="mt-1.5 text-[0.9375rem] font-medium tabular-nums">{formatDate(startDate)}</dd>
-        </div>
-      </dl>
-
-      <div className="px-6 pt-4 pb-6">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[0.9375rem] font-semibold text-burgundy">{nextLabel}</p>
-          <p className="shrink-0 text-xs text-muted tabular-nums">{Math.round(stats.monthProgress * 100)} %</p>
-        </div>
-        <div
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(stats.monthProgress * 100)}
-          aria-label="Postup k dalšímu společnému měsíci"
-        >
-          <div
-            className="h-full rounded-full bg-gold transition-[width] duration-1000 ease-out"
-            style={{ width: `${Math.max(3, stats.monthProgress * 100)}%` }}
-          />
-        </div>
-        <p className="mt-2 text-xs text-muted tabular-nums">
-          {monthLabel(stats.nextMonthNumber)} · {formatDate(stats.nextMonthiversary)}
-        </p>
+      <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 text-sm">
+        <span className="font-semibold whitespace-nowrap text-rose-ink">
+          {stats.daysToNextMonth === 0
+            ? "Dnes slavíme!"
+            : stats.nextMonthNumber % 12 === 0
+              ? `Do ${stats.nextMonthNumber / 12}. výročí`
+              : `Do ${stats.nextMonthNumber}. měsíce`}
+        </span>
+        <span className="whitespace-nowrap text-muted tabular-nums">{formatDate(stats.nextMonthiversary)}</span>
       </div>
     </section>
   );

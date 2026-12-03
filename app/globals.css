@@ -1,58 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #faf6f0;
-  --color-surface: #f3ece2;
-  --color-card: #fffdf9;
-  --color-line: #e7ddd0;
-  --color-ink: #231917;
-  --color-muted: #6e5d58;
-  --color-gold: #c69c6d;
-  /* Tmavší odstín zlaté pro text – kvůli čitelnosti (kontrast) na světlém pozadí. */
-  --color-gold-ink: #8a6338;
-  --color-burgundy: #6e2634;
-  --color-burgundy-dark: #561c28;
-  --color-blush: #eedad6;
+  /* Růžový svět ve stylu iOS */
+  --color-bg: #fde6ec;
+  --color-surface: #fff1f4;
+  --color-card: #ffffff;
+  --color-line: #f4d3dc;
+  --color-ink: #1c1c1e;
+  --color-muted: #7a6970;
+  --color-rose: #ff2d55;
+  --color-rose-dark: #e8194a;
+  /* Tmavší odstín pro text na růžovém/bílém pozadí (čitelnost) */
+  --color-rose-ink: #c8173e;
+  --color-petal: #ffe1e8;
+  --color-heart: #ff3b30;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Na iPhonu SF Pro Rounded / SF Pro, jinde Nunito a systémové písmo */
+  --font-display: ui-rounded, "SF Pro Rounded", var(--font-nunito), system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-nunito), system-ui, sans-serif;
 
-  --radius-card: 1.5rem;
-  --shadow-soft: 0 1px 2px rgb(35 25 23 / 0.04), 0 8px 24px -12px rgb(35 25 23 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(35 25 23 / 0.05), 0 18px 40px -18px rgb(110 38 52 / 0.28);
+  --radius-card: 1.625rem;
+  --shadow-soft: 0 1px 2px rgb(150 40 70 / 0.05), 0 10px 30px -14px rgb(150 40 70 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(255 45 85 / 0.18), 0 18px 36px -14px rgb(255 45 85 / 0.55);
 
-  --animate-breathe: breathe 4.8s ease-in-out infinite;
-  --animate-halo: halo 4.8s ease-out infinite;
-  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade: fade 0.5s ease-out both;
-  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-breathe: breathe 1.9s ease-in-out infinite;
+  --animate-halo: halo 3.8s ease-out infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.45s ease-out both;
   --animate-float: float 2.6s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 
+  /* Tlukot srdce: dva jemné údery a pauza */
   @keyframes breathe {
     0%, 100% { transform: scale(1); }
-    45% { transform: scale(1.06); }
-    60% { transform: scale(1.04); }
+    14% { transform: scale(1.09); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.06); }
+    70% { transform: scale(1); }
   }
   @keyframes halo {
-    0% { transform: scale(0.85); opacity: 0.55; }
-    70%, 100% { transform: scale(1.5); opacity: 0; }
+    0% { transform: scale(0.8); opacity: 0.6; }
+    80%, 100% { transform: scale(1.55); opacity: 0; }
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes fade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  @keyframes shimmer {
-    0%, 100% { opacity: 0.35; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1); }
-  }
   @keyframes float {
     0% { opacity: 0; transform: translateY(6px) scale(0.6); }
     30% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-22px) scale(1); }
+    100% { opacity: 0; transform: translateY(-26px) scale(1); }
+  }
+  @keyframes pop {
+    from { transform: scale(0.6); }
+    to { transform: scale(1); }
   }
 }
 
@@ -68,98 +73,85 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
-  /* Cormorant má ve výchozím stavu "starodávné" číslice – pro data a pořadí chceme lining. */
-  h1, h2, h3, .font-serif {
-    font-variant-numeric: lining-nums;
-  }
-  /* iOS zvětšuje stránku při focusu na pole s písmem < 16 px */
   input, textarea, select {
     font-size: max(16px, 1em);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-rose);
     outline-offset: 3px;
     border-radius: 0.75rem;
   }
   ::selection {
-    background: var(--color-blush);
+    background: var(--color-petal);
   }
 }
 
 @layer components {
   .card {
     background: var(--color-card);
-    border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
   }
+  /* Malý nadpis nad obsahem (iOS "footnote") */
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-gold-ink);
+    color: var(--color-rose-ink);
   }
   .btn {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 50px;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 999px;
+    border-radius: 1rem;
     padding: 0.75rem 1.5rem;
-    font-weight: 600;
-    font-size: 0.9375rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
     transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
     user-select: none;
   }
   .btn:active:not(:disabled) {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .btn:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--color-burgundy);
-    color: var(--color-bg);
+    background: var(--color-rose);
+    color: #fff;
     box-shadow: var(--shadow-lift);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-burgundy-dark);
+    background: var(--color-rose-dark);
   }
   .btn-secondary {
     background: var(--color-card);
-    color: var(--color-ink);
-    border: 1px solid var(--color-line);
-  }
-  .btn-secondary:hover:not(:disabled) {
-    border-color: var(--color-gold);
+    color: var(--color-rose-ink);
+    box-shadow: var(--shadow-soft);
   }
   .btn-ghost {
-    color: var(--color-muted);
+    color: var(--color-rose-ink);
     padding-inline: 1rem;
-  }
-  .btn-ghost:hover {
-    color: var(--color-ink);
   }
   .field {
     width: 100%;
-    min-height: 48px;
-    border-radius: 1rem;
+    min-height: 50px;
+    border-radius: 0.875rem;
     border: 1px solid var(--color-line);
     background: var(--color-card);
     padding: 0.75rem 1rem;
@@ -167,18 +159,19 @@
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .field::placeholder {
-    color: color-mix(in srgb, var(--color-muted) 70%, transparent);
+    color: #b39aa2;
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 18%, transparent);
+    border-color: var(--color-rose);
+    box-shadow: 0 0 0 4px rgb(255 45 85 / 0.15);
   }
   .label {
     display: block;
-    margin-bottom: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 700;
     color: var(--color-ink);
   }
   .pb-safe {

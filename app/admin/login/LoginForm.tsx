@@ -19,7 +19,7 @@ export function LoginForm() {
         />
       </label>
       {state && !state.ok && (
-        <p role="alert" className="rounded-xl bg-blush/60 px-3.5 py-2.5 text-sm text-burgundy">
+        <p role="alert" className="rounded-xl bg-petal/60 px-3.5 py-2.5 text-sm text-rose-ink">
           {state.message}
         </p>
       )}

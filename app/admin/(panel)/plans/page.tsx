@@ -12,9 +12,9 @@ import type { DatePlan, PlanStatus } from "@/lib/data/types";
 export const metadata: Metadata = { title: "Návrhy rande" };
 
 const STATUS: Record<PlanStatus, { label: string; tone: string }> = {
-  new: { label: "Nové", tone: "bg-gold text-ink" },
-  planned: { label: "Naplánováno", tone: "bg-burgundy text-bg" },
-  done: { label: "Proběhlo", tone: "bg-blush text-burgundy" },
+  new: { label: "Nové", tone: "bg-white text-rose-ink" },
+  planned: { label: "Naplánováno", tone: "bg-rose text-white" },
+  done: { label: "Proběhlo", tone: "bg-petal text-rose-ink" },
   archived: { label: "Archiv", tone: "bg-surface text-muted" },
 };
 
@@ -60,7 +60,7 @@ export default async function AdminPlansPage({ searchParams }: { searchParams: P
               key={f.label}
               href={f.value ? `/admin/plans?status=${f.value}` : "/admin/plans"}
               className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm ${
-                active ? "border-gold bg-blush/60 font-semibold" : "border-line bg-card"
+                active ? "border-rose bg-petal/60 font-semibold" : "border-line bg-card"
               }`}
             >
               {f.label}
@@ -86,9 +86,9 @@ export default async function AdminPlansPage({ searchParams }: { searchParams: P
                       </span>
                       <span className="text-muted tabular-nums">{formatDateTime(plan.createdAt)}</span>
                     </div>
-                    <p className="mt-2 font-serif text-[1.375rem] leading-tight">{plan.atmosphere}</p>
+                    <p className="mt-2 font-display font-semibold text-[1.375rem] leading-tight">{plan.atmosphere}</p>
                     <p className="mt-1 text-sm text-muted">{plan.activities.join(" · ")}</p>
-                    <p className="mt-1 text-sm font-semibold text-burgundy tabular-nums">{when(plan)}</p>
+                    <p className="mt-1 text-sm font-semibold text-rose-ink tabular-nums">{when(plan)}</p>
                   </div>
                   <span className="mt-1 text-sm text-muted transition-transform group-open:rotate-180" aria-hidden>
                     ▾

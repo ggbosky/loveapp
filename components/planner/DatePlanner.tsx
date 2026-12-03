@@ -165,7 +165,7 @@ export function DatePlanner({ today }: { today: string }) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <div ref={topRef} className="scroll-mt-0" />
-      <header className="sticky top-0 z-20 bg-bg/90 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 bg-white/90 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl">
         <div className="flex items-center justify-between">
           <Link
             href="/dashboard"
@@ -183,7 +183,7 @@ export function DatePlanner({ today }: { today: string }) {
           {STEPS.map((s, i) => (
             <li key={s.eyebrow} className="h-1 overflow-hidden rounded-full bg-line/80">
               <span
-                className={`block h-full rounded-full bg-gold transition-all duration-500 ${i <= step ? "w-full" : "w-0"}`}
+                className={`block h-full rounded-full bg-rose transition-all duration-500 ${i <= step ? "w-full" : "w-0"}`}
               />
               <span className="sr-only">
                 {s.eyebrow}
@@ -270,7 +270,7 @@ export function DatePlanner({ today }: { today: string }) {
           {step === 3 && (
             <div className="space-y-7">
               <button type="button" onClick={prefillDetails} className="btn btn-secondary w-full">
-                <SparkleIcon size={18} className="text-gold-ink" />
+                <SparkleIcon size={18} className="text-rose-ink" />
                 Předvyplnit podle nálady
               </button>
               <ChoiceGroup legend="Oblečení" options={OUTFITS} value={plan.outfit} onChange={(v) => update("outfit", v)} />
@@ -326,7 +326,7 @@ export function DatePlanner({ today }: { today: string }) {
                           key={s}
                           type="button"
                           onClick={() => update(q.key, plan[q.key] ? `${plan[q.key]}, ${s.toLowerCase()}` : s)}
-                          className="min-h-11 rounded-full border border-dashed border-gold/70 px-3.5 py-2 text-sm text-muted hover:border-gold hover:text-ink"
+                          className="min-h-11 rounded-full border border-dashed border-rose/70 px-3.5 py-2 text-sm text-muted hover:border-rose hover:text-ink"
                         >
                           + {s}
                         </button>
@@ -354,13 +354,13 @@ export function DatePlanner({ today }: { today: string }) {
         <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
         {error && (
-          <p role="alert" className="mt-6 rounded-2xl border border-burgundy/30 bg-blush/50 px-4 py-3 text-sm text-burgundy">
+          <p role="alert" className="mt-6 rounded-2xl border border-rose/30 bg-petal/50 px-4 py-3 text-sm text-rose-ink">
             {error}
           </p>
         )}
       </main>
 
-      <footer className="sticky bottom-0 z-20 border-t border-line/70 bg-bg/90 px-5 pt-3 backdrop-blur-xl pb-safe">
+      <footer className="sticky bottom-0 z-20 border-t border-line/70 bg-white/90 px-5 pt-3 backdrop-blur-xl pb-safe">
         {optionalStep && (
           <button type="button" onClick={() => goTo(step + 1)} className="btn btn-ghost mb-1 w-full min-h-11 py-2 text-sm">
             Tenhle krok přeskočit
@@ -407,12 +407,12 @@ function Summary({ plan, onEdit }: { plan: PlanState; onEdit: (step: number) => 
 
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-[1.5rem] bg-burgundy px-6 py-6 text-bg">
-        <span aria-hidden className="absolute -right-10 -bottom-12 h-40 w-40 rounded-full border border-gold/30" />
-        <p className="eyebrow !text-gold">Naše rande</p>
-        <p className="mt-2 font-serif text-[1.75rem] leading-tight">{plan.atmosphere}</p>
-        <p className="mt-2 text-[0.9375rem] text-bg/80">{plan.activities.join(" · ")}</p>
-        <p className="mt-4 text-sm font-semibold text-gold tabular-nums">{whenText(plan)}</p>
+      <div className="relative overflow-hidden rounded-[1.625rem] bg-gradient-to-br from-[#FF5F7E] to-rose px-6 py-6 text-white shadow-[var(--shadow-lift)]">
+        <span aria-hidden className="absolute -right-10 -bottom-12 h-40 w-40 rounded-full bg-white/10" />
+        <p className="eyebrow !text-white/85">Naše rande</p>
+        <p className="mt-1 font-display text-[1.75rem] leading-tight font-extrabold">{plan.atmosphere}</p>
+        <p className="mt-2 text-[0.9375rem] text-white/80">{plan.activities.join(" · ")}</p>
+        <p className="mt-4 inline-flex rounded-full bg-white/20 px-3 py-1 text-sm font-semibold tabular-nums">{whenText(plan)}</p>
       </div>
 
       <SummaryBlock title="Nálada" onEdit={() => onEdit(0)}>
@@ -443,7 +443,7 @@ function SummaryBlock({ title, onEdit, children }: { title: string; onEdit: () =
     <section className="card px-5 pt-4 pb-2">
       <div className="flex items-center justify-between">
         <h2 className="text-xl">{title}</h2>
-        <button type="button" onClick={onEdit} className="-mr-2 min-h-11 rounded-full px-3 text-sm font-semibold text-burgundy">
+        <button type="button" onClick={onEdit} className="-mr-2 min-h-11 rounded-full px-3 text-sm font-semibold text-rose-ink">
           Upravit
         </button>
       </div>

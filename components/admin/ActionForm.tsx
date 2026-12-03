@@ -40,7 +40,7 @@ export function ActionForm({ action, children, className, resetOnSuccess, confir
           key={state.at}
           role={state.ok ? "status" : "alert"}
           className={`mt-3 animate-fade rounded-xl px-3.5 py-2.5 text-sm ${
-            state.ok ? "bg-surface text-ink" : "bg-blush/60 text-burgundy"
+            state.ok ? "bg-surface text-ink" : "bg-petal/60 text-rose-ink"
           }`}
         >
           {state.message}

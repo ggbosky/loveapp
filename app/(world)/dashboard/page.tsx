@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TogetherSection } from "@/components/world/TogetherSection";
-import { SectionHeader } from "@/components/world/SectionHeader";
-import { NoteCard } from "@/components/world/NoteCard";
-import { EmptyState } from "@/components/world/EmptyState";
-import { CalendarHeartIcon, CheckIcon, GiftIcon, LockIcon } from "@/components/Icons";
+import { PlanDateButton } from "@/components/world/PlanDateButton";
+import { ChevronRightIcon, GiftIcon, LockIcon, NoteIcon, StarIcon } from "@/components/Icons";
+import { MiniHeart } from "@/components/Heart";
 import { getSettings } from "@/lib/data/settings";
 import { getBucketItems, getPublicNotes, getPublicSurprises } from "@/lib/data/public";
 import { todayISO } from "@/lib/dates";
 import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Náš svět" };
+
+function WidgetTitle({ icon, label }: { icon: React.ReactNode; label: string }) {
+  return (
+    <span className="flex items-center gap-1.5 font-display text-[0.9375rem] font-bold text-rose-ink">
+      {icon}
+      {label}
+    </span>
+  );
+}
 
 export default async function DashboardPage() {
   const [settings, notes, surprises, bucket] = await Promise.all([
@@ -24,127 +32,99 @@ export default async function DashboardPage() {
   const nextLocked = surprises.find((s) => !s.isUnlocked && s.unlockDate);
   const lockedCount = surprises.length - unlocked.length;
   const done = bucket.filter((b) => b.isDone).length;
-  const openItems = bucket.filter((b) => !b.isDone).slice(0, 3);
+  const nextWish = bucket.find((b) => !b.isDone);
+  const note = notes[0];
 
   return (
     <main className="animate-fade">
-      <header className="flex items-center justify-between pt-6 pb-5">
+      <header className="flex items-end justify-between pt-5 pb-4">
         <div>
           <p className="eyebrow">Our Little World</p>
-          <h1 className="mt-1.5 text-[2.375rem] leading-none">Náš malý svět</h1>
+          <h1 className="text-[2.125rem] leading-tight">Náš svět</h1>
         </div>
-        <Link
-          href="/"
-          aria-label="Zpět na úvod"
-          className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-burgundy"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-            <path
-              d="M12 20s-7.5-4.4-7.5-9.7C4.5 7.6 6.5 5.5 9 5.5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.5 0 4.5 2.1 4.5 4.8 0 5.3-7.5 9.7-7.5 9.7z"
-              fill="currentColor"
-            />
-          </svg>
+        <Link href="/" aria-label="Zpět na úvod" className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-[var(--shadow-soft)]">
+          <MiniHeart size={20} className="text-heart" />
         </Link>
       </header>
 
-      <TogetherSection
-        startDate={settings.startDate}
-        serverToday={todayISO()}
-        hasUnlockedSurprise={unlocked.length > 0}
-      />
+      <TogetherSection startDate={settings.startDate} serverToday={todayISO()} hasUnlockedSurprise={unlocked.length > 0}>
+        <PlanDateButton />
+      </TogetherSection>
 
-      {/* Little Notes */}
-      <section className="mt-10">
-        <SectionHeader eyebrow="Little Notes" title="Malé vzkazy" href="/notes" />
-        {notes[0] ? (
-          <NoteCard note={notes[0]} tone="blush" />
-        ) : (
-          <EmptyState title="Zatím ticho" text="Brzy se tu objeví první vzkaz." />
-        )}
-      </section>
-
-      {/* Surprise Box */}
-      <section className="mt-10">
-        <SectionHeader eyebrow="Surprise Box" title="Krabička překvapení" href="/surprises" linkLabel="Otevřít" />
-        <Link href="/surprises" className="card flex items-center gap-4 p-5 transition-shadow hover:shadow-[var(--shadow-lift)]">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-surface text-burgundy">
-            <GiftIcon size={26} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[0.9375rem] font-semibold tabular-nums">
-              {surprises.length === 0
-                ? "Krabička je zatím prázdná"
-                : `${unlocked.length} odemčeno · ${lockedCount} čeká`}
-            </span>
-            <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
-              {nextLocked ? (
-                <>
-                  <LockIcon size={14} />
-                  <span className="tabular-nums">Další se otevře {formatDate(nextLocked.unlockDate)}</span>
-                </>
-              ) : lockedCount > 0 ? (
-                "Některá se otevřou, až přijde ten správný čas."
-              ) : (
-                "Něco hezkého se tu brzy objeví."
-              )}
-            </span>
-          </span>
-        </Link>
-      </section>
-
-      {/* Bucket List */}
-      <section className="mt-10">
-        <SectionHeader eyebrow="Our Bucket List" title="Naše společná přání" href="/bucket-list" />
-        <div className="card p-5">
-          {bucket.length === 0 ? (
-            <p className="text-sm text-muted">Seznam přání je zatím prázdný.</p>
-          ) : (
+      <section className="mt-8 space-y-3" aria-label="Náš malý svět">
+        {/* Little Notes */}
+        <Link href="/notes" className="card block p-5 transition-transform active:scale-[0.98]">
+          <div className="flex items-center justify-between">
+            <WidgetTitle icon={<NoteIcon size={18} />} label="Vzkazy" />
+            <ChevronRightIcon size={18} className="text-muted" />
+          </div>
+          {note ? (
             <>
-              <div className="flex items-baseline justify-between">
-                <p className="text-[0.9375rem] font-semibold tabular-nums">
-                  {done} z {bucket.length} splněno
-                </p>
-                <p className="text-xs text-muted tabular-nums">{Math.round((done / bucket.length) * 100)} %</p>
-              </div>
-              <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-surface">
-                <div className="h-full rounded-full bg-gold" style={{ width: `${(done / bucket.length) * 100}%` }} />
-              </div>
-              <ul className="mt-4 divide-y divide-line">
-                {openItems.map((item) => (
-                  <li key={item.id} className="flex items-center gap-3 py-3 text-[0.9375rem]">
-                    <span className="h-5 w-5 shrink-0 rounded-full border border-gold/70" aria-hidden />
-                    <span className="min-w-0 flex-1">{item.title}</span>
-                  </li>
-                ))}
-                {openItems.length === 0 && (
-                  <li className="flex items-center gap-2 py-3 text-sm text-muted">
-                    <CheckIcon size={16} className="text-gold-ink" /> Všechno splněno – čas na nová přání.
-                  </li>
-                )}
-              </ul>
+              <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold whitespace-pre-line">{note.body}</p>
+              <p className="mt-3 text-sm text-muted">
+                {note.signature && <span className="font-semibold text-rose-ink">{note.signature} · </span>}
+                <span className="tabular-nums">{formatDate(note.createdAt)}</span>
+              </p>
             </>
+          ) : (
+            <p className="mt-3 text-[0.9375rem] text-muted">Zatím ticho – první vzkaz se tu brzy objeví.</p>
           )}
-        </div>
-      </section>
+        </Link>
 
-      {/* Date Planner */}
-      <section className="mt-10">
-        <div className="relative overflow-hidden rounded-[1.5rem] bg-burgundy px-6 pt-7 pb-6 text-bg shadow-[var(--shadow-lift)]">
-          <span
-            aria-hidden
-            className="absolute -top-16 -right-14 h-48 w-48 rounded-full border border-gold/30"
-          />
-          <span aria-hidden className="absolute -top-8 -right-6 h-32 w-32 rounded-full border border-gold/20" />
-          <p className="eyebrow relative !text-gold">Date Planner</p>
-          <h2 className="relative mt-2 text-[2rem] leading-tight">Naplánujeme rande?</h2>
-          <p className="relative mt-2 text-[0.9375rem] leading-relaxed text-bg/80">
-            Šest krátkých kroků a vysněné rande je na světě. Zbytek nech na mně.
-          </p>
-          <Link href="/planner" className="btn relative mt-5 w-full bg-gold text-ink hover:bg-[#d2ab7f]">
-            <CalendarHeartIcon size={20} />
-            Začít plánovat
+        <div className="grid grid-cols-2 gap-3">
+          {/* Surprise Box */}
+          <Link href="/surprises" className="card flex min-h-[168px] flex-col p-4 transition-transform active:scale-[0.97]">
+            <WidgetTitle icon={<GiftIcon size={18} />} label="Překvapení" />
+            <div className="mt-auto">
+              {surprises.length === 0 ? (
+                <p className="text-sm text-muted">Zatím prázdno</p>
+              ) : (
+                <>
+                  <p className="font-display text-[2.25rem] leading-none font-extrabold tabular-nums">{unlocked.length}</p>
+                  <p className="mt-1 text-sm font-semibold">{unlocked.length === 1 ? "otevřené" : "otevřených"}</p>
+                  <p className="mt-1 flex items-center gap-1 text-xs text-muted tabular-nums">
+                    <LockIcon size={12} />
+                    {nextLocked ? `další ${formatDate(nextLocked.unlockDate).replace(/ \d{4}$/, "")}` : `${lockedCount} čeká`}
+                  </p>
+                </>
+              )}
+            </div>
+          </Link>
+
+          {/* Bucket List */}
+          <Link href="/bucket-list" className="card flex min-h-[168px] flex-col p-4 transition-transform active:scale-[0.97]">
+            <WidgetTitle icon={<StarIcon size={18} />} label="Naše přání" />
+            <div className="mt-auto">
+              {bucket.length === 0 ? (
+                <p className="text-sm text-muted">Zatím prázdno</p>
+              ) : (
+                <>
+                  <p className="font-display text-[2.25rem] leading-none font-extrabold tabular-nums">
+                    {done}
+                    <span className="text-xl text-muted">/{bucket.length}</span>
+                  </p>
+                  <p className="mt-1 text-sm font-semibold">splněno</p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-petal">
+                    <div className="h-full rounded-full bg-rose" style={{ width: `${(done / bucket.length) * 100}%` }} />
+                  </div>
+                </>
+              )}
+            </div>
           </Link>
         </div>
+
+        {nextWish && (
+          <Link href="/bucket-list" className="card flex items-center gap-3 p-4 transition-transform active:scale-[0.98]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-petal text-rose">
+              <StarIcon size={20} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-semibold text-muted">Další na seznamu</span>
+              <span className="block truncate text-[0.9375rem] font-semibold">{nextWish.title}</span>
+            </span>
+            <ChevronRightIcon size={18} className="text-muted" />
+          </Link>
+        )}
       </section>
     </main>
   );

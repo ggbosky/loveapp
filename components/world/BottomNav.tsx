@@ -17,9 +17,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Hlavní navigace"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-bg/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-black/5 bg-white/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5 px-2">
+      <ul className="mx-auto grid max-w-md grid-cols-5 px-1">
         {ITEMS.map(({ href, label, Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -27,16 +27,12 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-2xl text-[0.6875rem] font-medium transition-colors ${
-                  active ? "text-burgundy" : "text-muted hover:text-ink"
+                className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold transition-colors ${
+                  active ? "text-rose" : "text-[#8E8E93]"
                 }`}
               >
-                <Icon size={22} strokeWidth={active ? 1.9 : 1.6} />
+                <Icon size={25} strokeWidth={active ? 2.1 : 1.7} />
                 <span>{label}</span>
-                <span
-                  aria-hidden
-                  className={`h-1 w-1 rounded-full transition-opacity ${active ? "bg-gold opacity-100" : "opacity-0"}`}
-                />
               </Link>
             </li>
           );

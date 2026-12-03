@@ -35,7 +35,7 @@ export default async function AdminBucketPage() {
         <ul className="space-y-3">
           {items.map((item) => (
             <li key={item.id} className={`card p-5 ${item.isDone ? "opacity-80" : ""}`}>
-              <p className={`text-[1.0625rem] font-medium ${item.isDone ? "line-through decoration-gold" : ""}`}>{item.title}</p>
+              <p className={`text-[1.0625rem] font-medium ${item.isDone ? "line-through decoration-rose" : ""}`}>{item.title}</p>
               {item.description && <p className="mt-0.5 text-sm text-muted">{item.description}</p>}
               {item.doneAt && <p className="mt-1 text-xs text-muted tabular-nums">Splněno {formatDate(item.doneAt)}</p>}
 
@@ -56,7 +56,7 @@ export default async function AdminBucketPage() {
               </div>
 
               <details className="mt-2">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-burgundy">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-rose-ink">
                   Upravit
                 </summary>
                 <ActionForm action={saveBucketItem} className="mt-2 space-y-4">

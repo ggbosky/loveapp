@@ -1,6 +1,7 @@
 "use server";
 
 import { sql } from "@/lib/db";
+import { notifyAdmin } from "@/lib/notify";
 import { datePlanSchema, firstError, type DatePlanInput } from "@/lib/validation";
 
 export type SubmitPlanResult = { ok: true } | { ok: false; error: string };
@@ -29,6 +30,7 @@ export async function submitDatePlan(input: DatePlanInput & { website?: string }
         ${p.outfit}, ${p.surprisePref}, ${p.ambience}, ${p.distance}, ${p.food}, ${p.avoid},
         ${p.qJoy}, ${p.qDream}, ${p.qPerfectDay}, ${p.qWish}
       )`;
+    await notifyAdmin("Nové rande!", "Přibyl nový návrh rande. Otevři administraci.");
     return { ok: true };
   } catch (error) {
     console.error("[planner] Uložení selhalo:", error);

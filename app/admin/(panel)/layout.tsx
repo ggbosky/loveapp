@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <header className="flex items-center justify-between pt-4">
         <div>
           <p className="eyebrow">Our Little World</p>
-          <p className="mt-1 font-serif text-2xl">Administrace</p>
+          <p className="mt-1 font-display font-semibold text-2xl">Administrace</p>
         </div>
         <div className="flex items-center gap-1">
           <Link href="/dashboard" className="btn btn-ghost px-3 text-sm">

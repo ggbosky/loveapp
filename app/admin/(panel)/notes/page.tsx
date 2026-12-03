@@ -42,13 +42,13 @@ export default async function AdminNotesPage() {
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="text-muted tabular-nums">{formatDate(note.createdAt)}</span>
                 {!note.isPublished && <span className="rounded-full bg-surface px-2 py-0.5 font-semibold">Skrytý</span>}
-                {note.isPinned && <span className="rounded-full bg-blush px-2 py-0.5 font-semibold text-burgundy">Připnutý</span>}
+                {note.isPinned && <span className="rounded-full bg-petal px-2 py-0.5 font-semibold text-rose-ink">Připnutý</span>}
               </div>
-              <p className="mt-2 font-serif text-xl leading-snug whitespace-pre-line italic">{note.body}</p>
-              {note.signature && <p className="mt-1 text-sm text-burgundy">— {note.signature}</p>}
+              <p className="mt-2 font-display font-semibold text-xl leading-snug whitespace-pre-line">{note.body}</p>
+              {note.signature && <p className="mt-1 text-sm text-rose-ink">— {note.signature}</p>}
 
               <details className="group mt-3">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-burgundy">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-rose-ink">
                   Upravit
                 </summary>
                 <ActionForm action={saveNote} className="mt-2 space-y-4">

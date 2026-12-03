@@ -14,11 +14,11 @@ export function Chip({ label, selected, onToggle, role = "checkbox" }: ChipProps
       onClick={onToggle}
       className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-[0.9375rem] transition-all duration-200 active:scale-[0.97] ${
         selected
-          ? "border-burgundy bg-burgundy text-bg shadow-[var(--shadow-lift)]"
-          : "border-line bg-card text-ink hover:border-gold"
+          ? "border-rose bg-rose text-white shadow-[var(--shadow-lift)]"
+          : "border-transparent bg-white text-ink shadow-[var(--shadow-soft)]"
       }`}
     >
-      {selected && <CheckIcon size={15} strokeWidth={2.2} className="text-gold" />}
+      {selected && <CheckIcon size={15} strokeWidth={2.4} className="text-white" />}
       {label}
     </button>
   );
@@ -33,18 +33,18 @@ export function OptionCard({ title, hint, selected, onSelect }: OptionCardProps)
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`flex w-full min-h-[68px] items-center gap-4 rounded-[1.25rem] border px-5 py-4 text-left transition-all duration-200 active:scale-[0.99] ${
-        selected ? "border-burgundy bg-blush/60 shadow-[var(--shadow-soft)]" : "border-line bg-card hover:border-gold"
+      className={`flex w-full min-h-[68px] items-center gap-4 rounded-[1.25rem] border-2 px-5 py-4 text-left transition-all duration-200 active:scale-[0.99] ${
+        selected ? "border-rose bg-white shadow-[var(--shadow-soft)]" : "border-transparent bg-white shadow-[var(--shadow-soft)]"
       }`}
     >
       <span className="min-w-0 flex-1">
-        <span className="block font-serif text-[1.3125rem] leading-snug text-ink">{title}</span>
+        <span className="block font-display text-[1.1875rem] leading-snug font-bold text-ink">{title}</span>
         {hint && <span className="mt-0.5 block text-sm text-muted">{hint}</span>}
       </span>
       <span
         aria-hidden
         className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors ${
-          selected ? "border-burgundy bg-burgundy text-gold" : "border-line"
+          selected ? "border-rose bg-rose text-white" : "border-line"
         }`}
       >
         {selected && <CheckIcon size={14} strokeWidth={2.4} />}

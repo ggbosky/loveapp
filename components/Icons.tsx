@@ -97,3 +97,9 @@ export const HeartOutlineIcon = (p: IconProps) => (
     <path d="M12 19.5s-7.5-4.4-7.5-9.7C4.5 7.1 6.5 5 9 5c1.3 0 2.4.6 3 1.6.6-1 1.7-1.6 3-1.6 2.5 0 4.5 2.1 4.5 4.8 0 5.3-7.5 9.7-7.5 9.7z" />
   </Base>
 );
+
+export const ChevronRightIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m9 5 7 7-7 7" />
+  </Base>
+);

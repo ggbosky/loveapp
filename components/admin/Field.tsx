@@ -41,7 +41,7 @@ export function TextArea({ label, name, hint, defaultValue, required, maxLength,
 export function Checkbox({ label, name, defaultChecked }: { label: string; name: string; defaultChecked?: boolean }) {
   return (
     <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="h-5 w-5 accent-[#6E2634]" />
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="h-5 w-5 accent-[#FF2D55]" />
       {label}
     </label>
   );

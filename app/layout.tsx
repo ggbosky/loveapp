@@ -1,18 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+// Na iPhonu se použije systémové SF Pro (Rounded); Nunito je záloha pro ostatní zařízení.
+const nunito = Nunito({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -33,13 +27,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF6F0",
+  themeColor: "#FDE6EC",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="cs" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="cs" className={nunito.variable}>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );

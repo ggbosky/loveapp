@@ -59,14 +59,14 @@ export default async function AdminSurprisesPage() {
             <li key={s.id} className="card p-5">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span
-                  className={`rounded-full px-2 py-0.5 font-semibold ${s.isUnlocked ? "bg-burgundy text-bg" : "bg-surface text-muted"}`}
+                  className={`rounded-full px-2 py-0.5 font-semibold ${s.isUnlocked ? "bg-rose text-white" : "bg-surface text-muted"}`}
                 >
                   {s.isUnlocked ? "Odemčeno" : "Zamčeno"}
                 </span>
                 {s.unlockDate && <span className="text-muted tabular-nums">Datum odemčení: {formatDate(s.unlockDate)}</span>}
                 {s.manuallyUnlocked && <span className="text-muted">· ručně odemčeno</span>}
               </div>
-              <p className="mt-2 font-serif text-xl">{s.title}</p>
+              <p className="mt-2 font-display font-semibold text-xl">{s.title}</p>
               {s.hint && <p className="mt-0.5 text-sm text-muted">{s.hint}</p>}
               <p className="mt-2 rounded-xl bg-surface/70 px-3.5 py-2.5 text-sm whitespace-pre-line">{s.content}</p>
 
@@ -87,7 +87,7 @@ export default async function AdminSurprisesPage() {
               </div>
 
               <details className="mt-2">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-burgundy">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-rose-ink">
                   Upravit
                 </summary>
                 <ActionForm action={saveSurprise} className="mt-2 space-y-4">

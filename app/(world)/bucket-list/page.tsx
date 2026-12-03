@@ -15,7 +15,7 @@ export default async function BucketListPage() {
 
   return (
     <main>
-      <PageHeader eyebrow="Our Bucket List" title="Naše společná přání" description="Místa, zážitky a maličkosti, které chceme zažít spolu." />
+      <PageHeader eyebrow="Our Bucket List" title="Naše přání" description="Místa, zážitky a maličkosti, které chceme zažít spolu." />
 
       {items.length === 0 ? (
         <EmptyState title="Seznam je zatím prázdný" text="První přání se sem brzy zapíše." />
@@ -23,16 +23,16 @@ export default async function BucketListPage() {
         <>
           <div className="card mb-6 p-5">
             <div className="flex items-baseline justify-between">
-              <p className="font-serif text-2xl">
+              <p className="font-display font-semibold text-2xl">
                 <span className="font-sans font-medium tabular-nums">{done.length}</span>
                 <span className="text-muted"> z </span>
                 <span className="font-sans font-medium tabular-nums">{items.length}</span>
-                <span className="text-muted italic"> splněno</span>
+                <span className="text-muted"> splněno</span>
               </p>
               <span className="text-sm text-muted tabular-nums">{pct} %</span>
             </div>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface">
-              <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
+              <div className="h-full rounded-full bg-rose" style={{ width: `${pct}%` }} />
             </div>
           </div>
 
@@ -40,7 +40,7 @@ export default async function BucketListPage() {
             <ul className="card divide-y divide-line px-5">
               {open.map((item) => (
                 <li key={item.id} className="flex gap-3.5 py-4">
-                  <span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border border-gold/70" aria-hidden />
+                  <span className="mt-0.5 h-5 w-5 shrink-0 rounded-full border border-rose/70" aria-hidden />
                   <div className="min-w-0">
                     <p className="text-[0.9375rem] font-medium">{item.title}</p>
                     {item.description && <p className="mt-0.5 text-sm text-muted">{item.description}</p>}
@@ -56,11 +56,11 @@ export default async function BucketListPage() {
               <ul className="space-y-2">
                 {done.map((item) => (
                   <li key={item.id} className="flex gap-3.5 rounded-2xl bg-surface/70 px-5 py-4">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-burgundy text-gold">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-rose text-white">
                       <CheckIcon size={12} strokeWidth={2.4} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[0.9375rem] text-ink/80 line-through decoration-gold/60">{item.title}</p>
+                      <p className="text-[0.9375rem] text-ink/80 line-through decoration-rose/60">{item.title}</p>
                       {item.doneAt && <p className="mt-0.5 text-xs text-muted tabular-nums">{formatDate(item.doneAt)}</p>}
                     </div>
                   </li>
