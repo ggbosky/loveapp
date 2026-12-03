@@ -4,17 +4,25 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { sql } from "@/lib/db";
+import { ADMIN_PERSON, isPerson, type Person } from "@/lib/people";
 
-export const SESSION_COOKIE = "olw_admin";
-const SESSION_DAYS = 30;
+export const SESSION_COOKIE = "olw_session";
+const SESSION_DAYS = 180;
 const MAX_FAILED_ATTEMPTS = 8;
 const ATTEMPT_WINDOW_MINUTES = 15;
 
 const sha256 = (value: string) => createHash("sha256").update(value).digest();
+const tokenHash = (token: string) => sha256(token).toString("hex");
+
+/** Heslo každé osoby z proměnných prostředí (ADMIN_PASSWORD je starší název Kájova hesla). */
+function passwordFor(person: Person): string | undefined {
+  if (person === "kaja") return process.env.KAJA_PASSWORD || process.env.ADMIN_PASSWORD;
+  return process.env.VERCA_PASSWORD;
+}
 
 /** Porovnání hesla v konstantním čase (porovnávají se hashe stejné délky). */
-function passwordMatches(candidate: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD;
+function passwordMatches(person: Person, candidate: string): boolean {
+  const expected = passwordFor(person);
   if (!expected) return false;
   return timingSafeEqual(sha256(candidate), sha256(expected));
 }
@@ -26,9 +34,12 @@ async function clientIp(): Promise<string> {
 
 export type LoginResult = { ok: true } | { ok: false; error: string };
 
-export async function login(password: string): Promise<LoginResult> {
-  if (!process.env.ADMIN_PASSWORD) {
-    return { ok: false, error: "Administrace není nastavená – chybí proměnná ADMIN_PASSWORD." };
+export async function login(person: Person, password: string): Promise<LoginResult> {
+  if (!passwordFor(person)) {
+    return {
+      ok: false,
+      error: `Heslo pro tuto osobu není nastavené (proměnná ${person === "kaja" ? "KAJA_PASSWORD" : "VERCA_PASSWORD"}).`,
+    };
   }
 
   const ip = await clientIp();
@@ -36,22 +47,21 @@ export async function login(password: string): Promise<LoginResult> {
     SELECT count(*)::int AS attempts FROM admin_login_attempts
     WHERE ip = ${ip} AND created_at > now() - make_interval(mins => ${ATTEMPT_WINDOW_MINUTES})`;
   if (attempts >= MAX_FAILED_ATTEMPTS) {
-    return { ok: false, error: "Příliš mnoho pokusů. Zkuste to prosím za chvíli znovu." };
+    return { ok: false, error: "Příliš mnoho pokusů. Zkus to prosím za chvíli znovu." };
   }
 
-  if (!passwordMatches(password)) {
+  if (!passwordMatches(person, password)) {
     await sql`INSERT INTO admin_login_attempts (ip) VALUES (${ip})`;
     await new Promise((resolve) => setTimeout(resolve, 500));
-    return { ok: false, error: "Nesprávné heslo." };
+    return { ok: false, error: "Tohle heslo nesedí." };
   }
 
   const token = randomBytes(32).toString("base64url");
-  const tokenHash = sha256(token).toString("hex");
   await sql`DELETE FROM admin_sessions WHERE expires_at < now()`;
   await sql`DELETE FROM admin_login_attempts WHERE ip = ${ip} OR created_at < now() - interval '1 day'`;
   await sql`
-    INSERT INTO admin_sessions (token_hash, expires_at)
-    VALUES (${tokenHash}, now() + make_interval(days => ${SESSION_DAYS}))`;
+    INSERT INTO admin_sessions (token_hash, person, expires_at)
+    VALUES (${tokenHash(token)}, ${person}, now() + make_interval(days => ${SESSION_DAYS}))`;
 
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -66,28 +76,39 @@ export async function login(password: string): Promise<LoginResult> {
 export async function logout() {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
-  if (token) {
-    await sql`DELETE FROM admin_sessions WHERE token_hash = ${sha256(token).toString("hex")}`;
-  }
+  if (token) await sql`DELETE FROM admin_sessions WHERE token_hash = ${tokenHash(token)}`;
   store.delete(SESSION_COOKIE);
 }
 
-/** Ověří session z HTTP-only cookie proti databázi (výsledek se cachuje v rámci requestu). */
-export const isAdmin = cache(async (): Promise<boolean> => {
+/** Přihlášená osoba podle HTTP-only cookie (ověřeno proti DB, cachováno v rámci requestu). */
+export const getCurrentUser = cache(async (): Promise<Person | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token || token.length > 100) return false;
+  if (!token || token.length > 100) return null;
   try {
-    const rows = await sql<{ id: number }>`
-      SELECT id FROM admin_sessions
-      WHERE token_hash = ${sha256(token).toString("hex")} AND expires_at > now()`;
-    return rows.length > 0;
+    const [row] = await sql<{ person: string }>`
+      SELECT person FROM admin_sessions WHERE token_hash = ${tokenHash(token)} AND expires_at > now()`;
+    return row && isPerson(row.person) ? row.person : null;
   } catch (error) {
     console.error("[auth] Ověření session selhalo:", error);
-    return false;
+    return null;
   }
 });
 
-/** Použijte na začátku každé administrátorské stránky, dotazu i Server Action. */
-export async function requireAdmin() {
-  if (!(await isAdmin())) redirect("/admin/login");
+/** Stránky i akce pro oba – bez přihlášení přesměruje na /login. */
+export async function requireUser(): Promise<Person> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  return user;
+}
+
+export async function isAdmin(): Promise<boolean> {
+  return (await getCurrentUser()) === ADMIN_PERSON;
+}
+
+/** Administrace – jen pro Káju. */
+export async function requireAdmin(): Promise<Person> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (user !== ADMIN_PERSON) redirect("/dashboard");
+  return user;
 }

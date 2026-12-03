@@ -18,7 +18,7 @@ for (const entry of await readdir(root)) {
 await symlink(path.join(root, "node_modules"), path.join(build, "node_modules"), "dir");
 
 // Části, které vyžadují server, ve statické verzi nejsou.
-for (const p of ["app/admin", "app/apple-icon.tsx", "lib/actions/admin.ts", "lib/actions/auth.ts", "lib/data/admin.ts", "lib/auth.ts", "lib/db.ts", "components/admin"]) {
+for (const p of ["app/admin", "app/login", "app/api", "app/apple-icon.tsx", "lib/actions/admin.ts", "lib/actions/auth.ts", "lib/data/admin.ts", "lib/auth.ts", "lib/db.ts", "lib/notify.ts", "components/admin"]) {
   await rm(path.join(build, p), { recursive: true, force: true });
 }
 await cp(path.join(root, "pages-demo"), build, { recursive: true, filter: (src) => path.basename(src) !== "README.md" });

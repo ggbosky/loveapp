@@ -1,7 +1,9 @@
 "use server";
 
 import { sql } from "@/lib/db";
-import { notifyAdmin } from "@/lib/notify";
+import { getCurrentUser } from "@/lib/auth";
+import { notifyPerson } from "@/lib/notify";
+import { ADMIN_PERSON, otherPerson, past, personName } from "@/lib/people";
 import { datePlanSchema, firstError, type DatePlanInput } from "@/lib/validation";
 
 export type SubmitPlanResult = { ok: true } | { ok: false; error: string };
@@ -10,6 +12,9 @@ export type SubmitPlanResult = { ok: true } | { ok: false; error: string };
 export async function submitDatePlan(input: DatePlanInput & { website?: string }): Promise<SubmitPlanResult> {
   // Honeypot – skryté pole, které vyplní jen roboti.
   if (input.website) return { ok: true };
+
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: "Nejsi přihlášený(á) – otevři aplikaci znovu." };
 
   const parsed = datePlanSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
@@ -22,15 +27,15 @@ export async function submitDatePlan(input: DatePlanInput & { website?: string }
 
     await sql`
       INSERT INTO date_plans (
-        atmosphere, activities, when_mode, preferred_day, exact_date, time_of_day,
+        author, atmosphere, activities, when_mode, preferred_day, exact_date, time_of_day,
         outfit, surprise_pref, ambience, distance, food, avoid,
         q_joy, q_dream, q_perfect_day, q_wish
       ) VALUES (
-        ${p.atmosphere}, ${p.activities}, ${p.whenMode}, ${p.preferredDay}, ${p.exactDate}::date, ${p.timeOfDay},
+        ${user}, ${p.atmosphere}, ${p.activities}, ${p.whenMode}, ${p.preferredDay}, ${p.exactDate}::date, ${p.timeOfDay},
         ${p.outfit}, ${p.surprisePref}, ${p.ambience}, ${p.distance}, ${p.food}, ${p.avoid},
         ${p.qJoy}, ${p.qDream}, ${p.qPerfectDay}, ${p.qWish}
       )`;
-    await notifyAdmin("Nové rande!", "Přibyl nový návrh rande. Otevři administraci.");
+    await notifyPerson(otherPerson(user), `${personName(user)} ${past(user, "naplánoval")} rande!`, "Přibyl nový návrh rande.", otherPerson(user) === ADMIN_PERSON ? "/admin/plans" : "/dashboard");
     return { ok: true };
   } catch (error) {
     console.error("[planner] Uložení selhalo:", error);

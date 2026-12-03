@@ -1,10 +1,11 @@
 import { Welcome } from "@/components/Welcome";
+import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/data/settings";
-import { formatDateLong } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
 export default async function WelcomePage() {
+  await requireUser();
   const settings = await getSettings();
-  return <Welcome message={settings.welcomeMessage} since={formatDateLong(settings.startDate)} />;
+  return <Welcome message={settings.welcomeMessage} />;
 }

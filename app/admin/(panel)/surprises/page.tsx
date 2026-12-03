@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getAdminSurprises } from "@/lib/data/admin";
 import { deleteSurprise, saveSurprise, toggleSurpriseUnlock } from "@/lib/actions/admin";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { SubmitButton } from "@/components/admin/SubmitButton";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SubmitButton } from "@/components/forms/SubmitButton";
 import { AdminSection } from "@/components/admin/AdminSection";
 import { Checkbox, TextArea, TextField } from "@/components/admin/Field";
 import { formatDate } from "@/lib/format";

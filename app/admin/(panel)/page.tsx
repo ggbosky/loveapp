@@ -3,8 +3,8 @@ import Link from "next/link";
 import { getAdminOverview } from "@/lib/data/admin";
 import { getSettings } from "@/lib/data/settings";
 import { saveSettings } from "@/lib/actions/admin";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { SubmitButton } from "@/components/admin/SubmitButton";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SubmitButton } from "@/components/forms/SubmitButton";
 import { AdminSection } from "@/components/admin/AdminSection";
 import { TextArea, TextField } from "@/components/admin/Field";
 

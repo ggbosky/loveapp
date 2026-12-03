@@ -4,9 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Heart } from "./Heart";
 
-type WelcomeProps = { message: string; since: string };
-
-export function Welcome({ message, since }: WelcomeProps) {
+export function Welcome({ message }: { message: string }) {
   const router = useRouter();
   const [leaving, setLeaving] = useState(false);
 
@@ -25,26 +23,26 @@ export function Welcome({ message, since }: WelcomeProps) {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden px-6 pt-safe pb-safe">
-      <section className="relative flex w-full max-w-sm flex-1 flex-col items-center justify-center text-center">
+    <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col items-center px-6 pt-safe pb-safe">
+      <section className="flex w-full flex-1 flex-col items-center justify-center py-6 text-center">
         <div
           className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             leaving ? "scale-[1.35] opacity-0" : "scale-100 opacity-100"
           }`}
         >
-          <Heart size={140} />
+          <Heart size={124} />
         </div>
-
-        <div className={`mt-4 transition-all duration-500 ${leaving ? "translate-y-3 opacity-0" : "animate-rise [animation-delay:150ms]"}`}>
-          <p className="font-display text-[1.5rem] leading-[1.35] font-semibold whitespace-pre-line text-ink">{message}</p>
-          <p className="mt-5 inline-flex rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold text-rose-ink">
-            Spolu od <span className="ml-1 tabular-nums">{since}</span>
-          </p>
-        </div>
+        <p
+          className={`mt-2 font-display text-[1.1875rem] leading-[1.5] font-semibold whitespace-pre-line text-ink transition-all duration-500 ${
+            leaving ? "translate-y-3 opacity-0" : "animate-rise [animation-delay:150ms]"
+          }`}
+        >
+          {message}
+        </p>
       </section>
 
       <div
-        className={`relative mb-3 w-full max-w-sm transition-all duration-500 ${
+        className={`sticky bottom-0 w-full pt-2 pb-3 transition-all duration-500 ${
           leaving ? "translate-y-4 opacity-0" : "animate-rise [animation-delay:350ms]"
         }`}
       >

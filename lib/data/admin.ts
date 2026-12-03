@@ -8,7 +8,7 @@ import type { AdminNote, AdminSurprise, BucketItem, DatePlan, PlanStatus } from 
 export async function getAdminNotes(): Promise<AdminNote[]> {
   await requireAdmin();
   return sql<AdminNote>`
-    SELECT id, body, signature, is_published AS "isPublished", is_pinned AS "isPinned",
+    SELECT id, author, body, signature, is_published AS "isPublished", is_pinned AS "isPinned",
            to_char(created_at AT TIME ZONE 'Europe/Prague', 'YYYY-MM-DD') AS "createdAt"
     FROM notes ORDER BY is_pinned DESC, created_at DESC`;
 }
@@ -27,14 +27,14 @@ export async function getAdminSurprises(): Promise<AdminSurprise[]> {
 export async function getAdminBucketItems(): Promise<BucketItem[]> {
   await requireAdmin();
   return sql<BucketItem>`
-    SELECT id, title, description, is_done AS "isDone", done_at::text AS "doneAt"
+    SELECT id, author, title, description, is_done AS "isDone", done_at::text AS "doneAt", done_by AS "doneBy"
     FROM bucket_items ORDER BY is_done ASC, created_at ASC`;
 }
 
 export async function getDatePlans(status?: PlanStatus): Promise<DatePlan[]> {
   await requireAdmin();
   return sql<DatePlan>`
-    SELECT id, atmosphere, activities, when_mode AS "whenMode", preferred_day AS "preferredDay",
+    SELECT id, author, atmosphere, activities, when_mode AS "whenMode", preferred_day AS "preferredDay",
            exact_date::text AS "exactDate", time_of_day AS "timeOfDay", outfit,
            surprise_pref AS "surprisePref", ambience, distance, food, avoid,
            q_joy AS "qJoy", q_dream AS "qDream", q_perfect_day AS "qPerfectDay", q_wish AS "qWish",

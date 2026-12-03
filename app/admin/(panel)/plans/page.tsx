@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDatePlans } from "@/lib/data/admin";
 import { deletePlan, updatePlan } from "@/lib/actions/admin";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { SubmitButton } from "@/components/admin/SubmitButton";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SubmitButton } from "@/components/forms/SubmitButton";
 import { TextArea } from "@/components/admin/Field";
 import { QUESTIONS } from "@/lib/planner-options";
 import { formatDate, formatDateTime } from "@/lib/format";
 import type { DatePlan, PlanStatus } from "@/lib/data/types";
+import { Byline } from "@/components/world/Avatar";
 
 export const metadata: Metadata = { title: "Návrhy rande" };
 
@@ -86,6 +87,7 @@ export default async function AdminPlansPage({ searchParams }: { searchParams: P
                       </span>
                       <span className="text-muted tabular-nums">{formatDateTime(plan.createdAt)}</span>
                     </div>
+                    <Byline person={plan.author} className="mt-2" />
                     <p className="mt-2 font-display font-semibold text-[1.375rem] leading-tight">{plan.atmosphere}</p>
                     <p className="mt-1 text-sm text-muted">{plan.activities.join(" · ")}</p>
                     <p className="mt-1 text-sm font-semibold text-rose-ink tabular-nums">{when(plan)}</p>

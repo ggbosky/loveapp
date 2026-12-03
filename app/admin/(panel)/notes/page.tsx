@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getAdminNotes } from "@/lib/data/admin";
 import { deleteNote, saveNote } from "@/lib/actions/admin";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { SubmitButton } from "@/components/admin/SubmitButton";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SubmitButton } from "@/components/forms/SubmitButton";
 import { AdminSection } from "@/components/admin/AdminSection";
 import { Checkbox, TextArea, TextField } from "@/components/admin/Field";
 import { formatDate } from "@/lib/format";
 import type { AdminNote } from "@/lib/data/types";
+import { Byline } from "@/components/world/Avatar";
 
 export const metadata: Metadata = { title: "Little Notes" };
 
@@ -40,7 +41,7 @@ export default async function AdminNotesPage() {
           {notes.map((note) => (
             <li key={note.id} className="card p-5">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-muted tabular-nums">{formatDate(note.createdAt)}</span>
+                <Byline person={note.author} date={formatDate(note.createdAt)} />
                 {!note.isPublished && <span className="rounded-full bg-surface px-2 py-0.5 font-semibold">Skrytý</span>}
                 {note.isPinned && <span className="rounded-full bg-petal px-2 py-0.5 font-semibold text-rose-ink">Připnutý</span>}
               </div>

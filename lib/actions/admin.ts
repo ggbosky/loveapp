@@ -142,7 +142,8 @@ export async function toggleBucketItem(_prev: ActionState, formData: FormData): 
     if (!id) return failure("Neplatný záznam.");
     const done = formData.get("done") === "true";
     await sql`UPDATE bucket_items SET is_done = ${done},
-              done_at = CASE WHEN ${done} THEN (now() AT TIME ZONE 'Europe/Prague')::date ELSE NULL END
+              done_at = CASE WHEN ${done} THEN (now() AT TIME ZONE 'Europe/Prague')::date ELSE NULL END,
+              done_by = CASE WHEN ${done} THEN 'kaja' ELSE NULL END
               WHERE id = ${id}`;
     refresh();
     return success(done ? "Splněno!" : "Vráceno mezi přání.");

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarHeartIcon, GiftIcon, HomeIcon, NoteIcon, StarIcon } from "@/components/Icons";
+import { CalendarHeartIcon, HeartOutlineIcon, HomeIcon, NoteIcon, PhotoIcon } from "@/components/Icons";
 
 const ITEMS = [
   { href: "/dashboard", label: "Domů", Icon: HomeIcon },
   { href: "/notes", label: "Vzkazy", Icon: NoteIcon },
-  { href: "/surprises", label: "Překvapení", Icon: GiftIcon },
-  { href: "/bucket-list", label: "Přání", Icon: StarIcon },
+  { href: "/heart", label: "Srdíčko", Icon: HeartOutlineIcon },
+  { href: "/memories", label: "Vzpomínky", Icon: PhotoIcon },
   { href: "/planner", label: "Rande", Icon: CalendarHeartIcon },
 ];
 

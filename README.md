@@ -1,12 +1,20 @@
 # Our Little World
 
-Osobní romantická webová aplikace – iPhone-first, Next.js 16 (App Router), TypeScript, Tailwind CSS 4 a Neon Postgres.
+Osobní romantická webová aplikace pro dva – **Káju** a **Verču**. iPhone-first, Next.js 16 (App Router),
+TypeScript, Tailwind CSS 4 a Neon Postgres.
 
-- **`/`** – úvodní obrazovka s „dýchajícím“ srdcem a upravitelným vzkazem
-- **`/dashboard`** – kalendářní počítadlo (dny, celé měsíce, odpočet do dalšího měsíce), osa společných měsíců s oslavou, náhledy sekcí
-- **`/notes`, `/surprises`, `/bucket-list`** – Little Notes, Surprise Box, Our Bucket List
-- **`/planner`** – Date Planner v 6 krocích (koncept se průběžně ukládá v zařízení)
-- **`/admin`** – administrace (HTTP-only session cookie, session v DB)
+Do aplikace se přihlašuje heslem (každý má svoje, přihlášení vydrží půl roku). U všeho je vidět, kdo to přidal.
+
+- **`/`** – úvodní obrazovka se srdcem a osobním vzkazem (upravitelný v administraci)
+- **`/dashboard`** – počítadlo dní a celých kalendářních měsíců, srdíčková osa měsíců, velké tlačítko na rande, widgety
+- **`/notes`** – Vzkazy: píšou si oba, vidí je jen oni dva
+- **`/heart`** – Srdíčko: „vylít si srdíčko“ (nálada + text), ten druhý odpoví; tlačítko **Potřebuju obejmout**
+  ukáže povzbuzení, které ten druhý napsal předem, a pošle mu upozornění
+- **`/memories`** – Vzpomínky: společné fotky (zmenšují se v telefonu, ukládají se do DB) a vzpomínky
+- **`/bucket-list`** – Naše přání: přidávají a odškrtávají oba
+- **`/surprises`** – Surprise Box: překvapení od Káji odemčená datem nebo ručně
+- **`/planner`** – Date Planner v 6 krocích
+- **`/admin`** – administrace jen pro Káju: úvodní vzkaz, datum začátku, návrhy rande, správa obsahu
 
 ## Lokální vývoj
 
@@ -28,9 +36,10 @@ TCP driver `pg`, v produkci bezstavový HTTP driver `@neondatabase/serverless`.
 | Proměnná | Popis |
 | --- | --- |
 | `DATABASE_URL` | Connection string z Neonu (pooled, `sslmode=require`) |
-| `ADMIN_PASSWORD` | Heslo do `/admin` – dlouhé a náhodné |
-| `NTFY_TOPIC` | Volitelné: upozornění na telefon (aplikace **ntfy**), když přibude nové rande. Zvolte dlouhý náhodný název tématu a v aplikaci ntfy se k němu přihlaste. |
-| `APP_URL` | Volitelné: adresa aplikace, aby upozornění otevřelo rovnou administraci |
+| `KAJA_PASSWORD` | Kájovo heslo (Kája má i administraci). Starší název `ADMIN_PASSWORD` funguje také. |
+| `VERCA_PASSWORD` | Verčino heslo |
+| `NTFY_TOPIC_KAJA`, `NTFY_TOPIC_VERCA` | Volitelné: upozornění na telefon přes aplikaci **ntfy**, když ten druhý něco přidá nebo potřebuje obejmout. Téma = dlouhý náhodný název, ke kterému se v ntfy přihlásíte. Posílá se jen obecná zpráva, nikdy obsah. |
+| `APP_URL` | Volitelné: adresa aplikace, aby upozornění otevřelo správnou stránku |
 
 Tajné hodnoty patří jen do `.env.local` (je v `.gitignore`) a do Vercel Environment Variables.
 
@@ -40,27 +49,27 @@ Tajné hodnoty patří jen do `.env.local` (je v `.gitignore`) a do Vercel Envir
 2. **Neon** – na [console.neon.tech](https://console.neon.tech) vytvořte projekt (region např. `eu-central-1`),
    v *Connection Details* zkopírujte **pooled** connection string.
 3. **Vercel** – *Add New → Project* → importujte repozitář z GitHubu (framework Next.js se rozpozná sám).
-   V *Settings → Environment Variables* nastavte `DATABASE_URL` a `ADMIN_PASSWORD`
+   V *Settings → Environment Variables* nastavte `DATABASE_URL`, `KAJA_PASSWORD` a `VERCA_PASSWORD`
    (alternativně přidejte integraci *Neon* z Vercel Marketplace, která `DATABASE_URL` doplní sama).
 4. **Deploy** – Vercel spouští skript `vercel-build`, který nejdřív aplikuje chybějící migrace
    (`scripts/migrate.mjs`) a pak `next build`. Migrace lze spustit i ručně: `npm run db:migrate`
    s produkčním `DATABASE_URL`, nebo vložit `db/migrations/001_init.sql` do Neon SQL Editoru.
-5. Otevřete `/admin`, přihlaste se a upravte vzkaz, datum začátku, vzkazy, překvapení a přání.
+5. Otevřete aplikaci, přihlaste se jako Kája a v `/admin` případně upravte vzkaz a datum začátku.
    Na iPhonu: Safari → Sdílet → *Přidat na plochu*.
 
 ## Statická ukázka na GitHub Pages
 
-GitHub Pages umí jen statické soubory, proto je tam **ukázková verze**: smyšlená data, Planner ukládá
-jen do prohlížeče a administrace chybí. Sestaví ji `npm run build:pages` (viz `pages-demo/README.md`)
+GitHub Pages umí jen statické soubory, proto je tam **ukázková verze**: bez přihlášení (prohlíží se jako
+Verča), smyšlená data, nic se neukládá a administrace chybí. Sestaví ji `npm run build:pages` (viz `pages-demo/README.md`)
 a workflow `.github/workflows/pages.yml` ji po každém pushi nahraje do větve `gh-pages`.
 Adresa: `https://<uživatel>.github.io/<repozitář>/`.
 
 ## Bezpečnost
 
-- Veřejné stránky čtou jen veřejná data (`lib/data/public.ts`): publikované vzkazy, u překvapení obsah
-  jen po odemčení (rozhoduje SQL podle data v Europe/Prague), seznam přání. Odpovědi z Date Planneru
-  se čtou výhradně v `lib/data/admin.ts`, kde každá funkce volá `requireAdmin()`.
-- Každá administrátorská Server Action ověřuje session. Cookie `olw_admin` je `HttpOnly`, `Secure`
+- Celá aplikace je za přihlášením (`requireUser()` v layoutech, každá Server Action i `/api/photos` ověřuje
+  session). Administrace a odpovědi z Date Planneru jsou jen pro Káju (`requireAdmin()`).
+- Obsah překvapení se vrací jen po odemčení (rozhoduje SQL podle data v Europe/Prague).
+- Cookie `olw_session` je `HttpOnly`, `Secure`
   (v produkci) a `SameSite=Lax`; v DB je uložen jen SHA-256 hash tokenu. Heslo se porovnává
   v konstantním čase, neúspěšné pokusy se omezují (8 / 15 min na IP).
 - Všechny dotazy jsou parametrizované, vstupy validuje Zod.
@@ -75,7 +84,9 @@ app/
   (world)/                     veřejná část se spodní navigací
     dashboard/ notes/ surprises/ bucket-list/
   planner/                     Date Planner (bez navigace, vlastní ovládání)
-  admin/login/                 přihlášení
+  login/                       přihlášení (Kája / Verča)
+  (world)/heart, memories      Srdíčko, Vzpomínky
+  api/photos/[id]              fotky ze Vzpomínek (jen pro přihlášené)
   admin/(panel)/               chráněná administrace: přehled + nastavení, plans, notes, surprises, bucket-list
   robots.ts, manifest.ts, icon.svg, apple-icon.tsx
 components/
@@ -86,11 +97,14 @@ components/
 lib/
   db.ts                        parametrizovaný `sql` tagged template (Neon HTTP / pg)
   dates.ts, format.ts          kalendářní výpočty a české formáty / skloňování
-  auth.ts                      session, přihlášení, requireAdmin
+  auth.ts                      session, přihlášení, requireUser / requireAdmin
+  people.ts                    Kája a Verča (jména, barvy, skloňování)
+  notify.ts                    volitelná upozornění na telefon (ntfy)
   data/                        veřejné a administrátorské dotazy
   actions/                     Server Actions (planner, auth, admin)
   validation.ts, planner-options.ts
 db/migrations/001_init.sql     SQL schéma
+db/migrations/002_two_people.sql  dva lidé, Srdíčko, povzbuzení, Vzpomínky
 db/seed.sql                    ukázková data
 scripts/migrate.mjs, seed.mjs  migrace a seed
 tests/dates.test.ts            testy kalendářního počítadla

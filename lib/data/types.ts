@@ -1,6 +1,8 @@
+import type { Person } from "@/lib/people";
+
 export type Settings = { welcomeMessage: string; startDate: string };
 
-export type PublicNote = { id: number; body: string; signature: string | null; isPinned: boolean; createdAt: string };
+export type PublicNote = { id: number; author: Person; body: string; signature: string | null; isPinned: boolean; createdAt: string };
 
 /** Veřejný tvar překvapení – `content` je vyplněný pouze u odemčených. */
 export type PublicSurprise = {
@@ -12,7 +14,15 @@ export type PublicSurprise = {
   content: string | null;
 };
 
-export type BucketItem = { id: number; title: string; description: string | null; isDone: boolean; doneAt: string | null };
+export type BucketItem = {
+  id: number;
+  author: Person;
+  title: string;
+  description: string | null;
+  isDone: boolean;
+  doneAt: string | null;
+  doneBy: Person | null;
+};
 
 export type AdminNote = PublicNote & { isPublished: boolean };
 
@@ -31,6 +41,7 @@ export type PlanStatus = "new" | "planned" | "done" | "archived";
 
 export type DatePlan = {
   id: number;
+  author: Person;
   atmosphere: string;
   activities: string[];
   whenMode: "day" | "date" | "open";
@@ -49,5 +60,27 @@ export type DatePlan = {
   qWish: string | null;
   status: PlanStatus;
   adminNote: string | null;
+  createdAt: string;
+};
+
+export type HeartEntry = {
+  id: number;
+  author: Person;
+  mood: string | null;
+  body: string;
+  reply: string | null;
+  replyAuthor: Person | null;
+  createdAt: string;
+};
+
+export type ComfortMessage = { id: number; author: Person; body: string; createdAt: string };
+
+export type Memory = {
+  id: number;
+  author: Person;
+  title: string;
+  body: string | null;
+  memoryDate: string | null;
+  hasPhoto: boolean;
   createdAt: string;
 };

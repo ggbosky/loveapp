@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getAdminBucketItems } from "@/lib/data/admin";
 import { deleteBucketItem, saveBucketItem, toggleBucketItem } from "@/lib/actions/admin";
-import { ActionForm } from "@/components/admin/ActionForm";
-import { SubmitButton } from "@/components/admin/SubmitButton";
+import { ActionForm } from "@/components/forms/ActionForm";
+import { SubmitButton } from "@/components/forms/SubmitButton";
 import { AdminSection } from "@/components/admin/AdminSection";
 import { TextArea, TextField } from "@/components/admin/Field";
 import { formatDate } from "@/lib/format";
 import type { BucketItem } from "@/lib/data/types";
+import { Byline } from "@/components/world/Avatar";
 
 export const metadata: Metadata = { title: "Our Bucket List" };
 
@@ -37,6 +38,7 @@ export default async function AdminBucketPage() {
             <li key={item.id} className={`card p-5 ${item.isDone ? "opacity-80" : ""}`}>
               <p className={`text-[1.0625rem] font-medium ${item.isDone ? "line-through decoration-rose" : ""}`}>{item.title}</p>
               {item.description && <p className="mt-0.5 text-sm text-muted">{item.description}</p>}
+              <Byline person={item.author} className="mt-2" />
               {item.doneAt && <p className="mt-1 text-xs text-muted tabular-nums">Splněno {formatDate(item.doneAt)}</p>}
 
               <div className="mt-3 flex flex-wrap gap-2">

@@ -15,7 +15,7 @@ const VARIANTS = {
   primary: "btn-primary",
   secondary: "btn-secondary",
   ghost: "btn-ghost",
-  danger: "border border-rose/30 text-rose-ink hover:bg-petal/40",
+  danger: "bg-white text-rose-ink shadow-[var(--shadow-soft)]",
 };
 
 export function SubmitButton({ children, pendingLabel = "Ukládám…", variant = "primary", className = "", name, value }: Props) {

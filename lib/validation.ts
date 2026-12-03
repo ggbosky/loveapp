@@ -100,3 +100,33 @@ export const idSchema = z.coerce.number().int().positive();
 export function firstError(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Zkontrolujte prosím vyplněné údaje.";
 }
+
+/* --- Společný svět (Kája i Verča) --- */
+
+export const MOODS = ["Radost", "Klid", "Stesk", "Únava", "Smutek", "Naštvání"] as const;
+
+export const userNoteSchema = z.object({
+  body: z.string().trim().min(1, "Napiš text vzkazu.").max(1000, "Vzkaz je příliš dlouhý."),
+});
+
+export const heartEntrySchema = z.object({
+  mood: oneOfOptional(MOODS),
+  body: z.string().trim().min(1, "Napiš, co máš na srdci.").max(4000, "Text je příliš dlouhý."),
+});
+
+export const heartReplySchema = z.object({
+  reply: z.string().trim().min(1, "Napiš odpověď.").max(2000, "Odpověď je příliš dlouhá."),
+});
+
+export const comfortSchema = z.object({
+  body: z.string().trim().min(1, "Napiš povzbuzení.").max(1000, "Text je příliš dlouhý."),
+});
+
+export const memorySchema = z.object({
+  title: z.string().trim().min(1, "Pojmenuj vzpomínku.").max(120, "Název je příliš dlouhý."),
+  body: optionalText(2000),
+  memoryDate: z.union([isoDate, z.literal("")]).optional().transform((v) => (v ? v : null)),
+});
+
+export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+export const MAX_PHOTO_BYTES = 3_500_000;
