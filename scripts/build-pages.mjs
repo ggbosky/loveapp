@@ -36,14 +36,17 @@ async function walk(dir) {
 }
 await walk(path.join(build, "app"));
 
-// Nenápadná poznámka, že jde o ukázku.
+// Výrazný pruh nahoře: na github.io není přihlášení ani ukládání.
 const worldLayout = path.join(build, "app/(world)/layout.tsx");
 await writeFile(
   worldLayout,
   (await readFile(worldLayout, "utf8")).replace(
     "{children}",
-    `{children}
-        <p className="mt-12 text-center text-xs text-muted">Ukázková verze · data jsou smyšlená a nic se neukládá</p>`,
+    `<div className="mb-5 rounded-2xl bg-white/80 px-4 py-3 text-[0.8125rem] leading-snug text-ink shadow-sm ring-1 ring-rose/20">
+          <strong className="font-bold text-rose">Jen ukázka vzhledu.</strong> Tady na github.io není přihlášení a nic se neukládá.
+          Plná verze s přihlášením za Káju a Verču běží na Vercelu.
+        </div>
+        {children}`,
   ),
 );
 

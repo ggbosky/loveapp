@@ -12,7 +12,7 @@ Do aplikace se přihlašuje heslem (každý má svoje, přihlášení vydrží p
   ukáže povzbuzení, které ten druhý napsal předem, a pošle mu upozornění
 - **`/memories`** – Vzpomínky: společné fotky (zmenšují se v telefonu, ukládají se do DB) a vzpomínky
 - **`/bucket-list`** – Naše přání: přidávají a odškrtávají oba
-- **`/surprises`** – Surprise Box: překvapení od Káji odemčená datem nebo ručně
+- **`/together`** – Setkání: odpočet do dalšího viděníčka (long distance), plánované a minulá setkání
 - **`/planner`** – Date Planner v 6 krocích
 - **`/admin`** – administrace jen pro Káju: úvodní vzkaz, datum začátku, návrhy rande, správa obsahu
 
@@ -20,9 +20,8 @@ Do aplikace se přihlašuje heslem (každý má svoje, přihlášení vydrží p
 
 ```bash
 npm install
-cp .env.example .env.local   # doplňte DATABASE_URL a ADMIN_PASSWORD
-npm run db:migrate           # vytvoří tabulky
-npm run db:seed              # volitelně: ukázková data
+cp .env.example .env.local   # doplňte DATABASE_URL, KAJA_PASSWORD a VERCA_PASSWORD
+npm run db:migrate           # vytvoří tabulky (aplikace začíná prázdná, obsah si přidáte sami)
 npm run dev
 ```
 
@@ -60,7 +59,7 @@ Tajné hodnoty patří jen do `.env.local` (je v `.gitignore`) a do Vercel Envir
 ## Statická ukázka na GitHub Pages
 
 GitHub Pages umí jen statické soubory, proto je tam **ukázková verze**: bez přihlášení (prohlíží se jako
-Verča), smyšlená data, nic se neukládá a administrace chybí. Sestaví ji `npm run build:pages` (viz `pages-demo/README.md`)
+Verča), bez dat, nic se neukládá a administrace chybí. Sestaví ji `npm run build:pages` (viz `pages-demo/README.md`)
 a workflow `.github/workflows/pages.yml` ji po každém pushi nahraje do větve `gh-pages`.
 Adresa: `https://<uživatel>.github.io/<repozitář>/`.
 
@@ -79,15 +78,15 @@ Adresa: `https://<uživatel>.github.io/<repozitář>/`.
 
 ```
 app/
-  layout.tsx, globals.css      fonty (Cormorant Garamond + Manrope, latin-ext), barvy, metadata
+  layout.tsx, globals.css      fonty (SF Pro Rounded / Nunito), růžové iOS barvy, metadata
   page.tsx                     Welcome
   (world)/                     veřejná část se spodní navigací
-    dashboard/ notes/ surprises/ bucket-list/
+    dashboard/ notes/ together/ bucket-list/
   planner/                     Date Planner (bez navigace, vlastní ovládání)
   login/                       přihlášení (Kája / Verča)
   (world)/heart, memories      Srdíčko, Vzpomínky
   api/photos/[id]              fotky ze Vzpomínek (jen pro přihlášené)
-  admin/(panel)/               chráněná administrace: přehled + nastavení, plans, notes, surprises, bucket-list
+  admin/(panel)/               chráněná administrace: přehled + nastavení, plans, notes, bucket-list
   robots.ts, manifest.ts, icon.svg, apple-icon.tsx
 components/
   Heart, Welcome, Icons
@@ -105,7 +104,7 @@ lib/
   validation.ts, planner-options.ts
 db/migrations/001_init.sql     SQL schéma
 db/migrations/002_two_people.sql  dva lidé, Srdíčko, povzbuzení, Vzpomínky
-db/seed.sql                    ukázková data
-scripts/migrate.mjs, seed.mjs  migrace a seed
+db/migrations/003_meetups.sql  Setkání (odpočet do dalšího viděníčka)
+scripts/migrate.mjs            migrace
 tests/dates.test.ts            testy kalendářního počítadla
 ```

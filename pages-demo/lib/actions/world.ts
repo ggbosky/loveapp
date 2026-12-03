@@ -19,9 +19,11 @@ export const deleteMemory = demo;
 export const addWish = demo;
 export const toggleWish = demo;
 export const deleteWish = demo;
+export const addMeetup = demo;
+export const deleteMeetup = demo;
 
 export type HugResult = { ok: true; message: string | null; from: Person } | { ok: false; error: string };
 
 export async function needHug(): Promise<HugResult> {
-  return { ok: true, message: "Jsi ta nejsilnější holka, jakou znám. Večer tě obejmu.", from: "kaja" };
+  return { ok: true, message: null, from: "kaja" };
 }

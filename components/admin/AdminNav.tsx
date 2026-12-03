@@ -7,7 +7,6 @@ const LINKS = [
   { href: "/admin", label: "Přehled" },
   { href: "/admin/plans", label: "Rande" },
   { href: "/admin/notes", label: "Vzkazy" },
-  { href: "/admin/surprises", label: "Překvapení" },
   { href: "/admin/bucket-list", label: "Přání" },
 ];
 

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import {
-  bucketItemSchema, firstError, idSchema, noteSchema, planUpdateSchema, settingsSchema, surpriseSchema,
+  bucketItemSchema, firstError, idSchema, noteSchema, planUpdateSchema, settingsSchema,
 } from "@/lib/validation";
 import { failure, success, type ActionState } from "./state";
 
@@ -74,47 +74,6 @@ export async function deleteNote(_prev: ActionState, formData: FormData): Promis
     await sql`DELETE FROM notes WHERE id = ${id}`;
     refresh();
     return success("Vzkaz smazán.");
-  });
-}
-
-/* --- Surprise Box --- */
-
-export async function saveSurprise(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  return guarded("surprise", async () => {
-    const parsed = surpriseSchema.safeParse(fields(formData));
-    if (!parsed.success) return failure(firstError(parsed.error));
-    const s = parsed.data;
-    const id = getId(formData);
-    if (id) {
-      await sql`UPDATE surprises SET title = ${s.title}, hint = ${s.hint}, content = ${s.content},
-                unlock_date = ${s.unlockDate}::date, manually_unlocked = ${s.manuallyUnlocked} WHERE id = ${id}`;
-    } else {
-      await sql`INSERT INTO surprises (title, hint, content, unlock_date, manually_unlocked)
-                VALUES (${s.title}, ${s.hint}, ${s.content}, ${s.unlockDate}::date, ${s.manuallyUnlocked})`;
-    }
-    refresh();
-    return success(id ? "Překvapení upraveno." : "Překvapení přidáno.");
-  });
-}
-
-export async function toggleSurpriseUnlock(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  return guarded("surprise-unlock", async () => {
-    const id = getId(formData);
-    if (!id) return failure("Neplatný záznam.");
-    const unlock = formData.get("unlock") === "true";
-    await sql`UPDATE surprises SET manually_unlocked = ${unlock} WHERE id = ${id}`;
-    refresh();
-    return success(unlock ? "Překvapení odemčeno." : "Ruční odemčení zrušeno.");
-  });
-}
-
-export async function deleteSurprise(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  return guarded("surprise-delete", async () => {
-    const id = getId(formData);
-    if (!id) return failure("Neplatný záznam.");
-    await sql`DELETE FROM surprises WHERE id = ${id}`;
-    refresh();
-    return success("Překvapení smazáno.");
   });
 }
 

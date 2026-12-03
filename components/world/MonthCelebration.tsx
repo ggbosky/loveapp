@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { RelationshipStats } from "@/lib/dates";
 import { dny, formatDate, mesice, monthLabel } from "@/lib/format";
 import { CloseIcon } from "@/components/Icons";
 import { MiniHeart } from "@/components/Heart";
 
-type Props = { stats: RelationshipStats; startDate: string; hasUnlockedSurprise: boolean };
+type Props = { stats: RelationshipStats; startDate: string };
 
 const HEARTS = [
   { left: "8%", delay: "0s", size: 12 },
@@ -19,7 +18,7 @@ const HEARTS = [
 ];
 
 /** Oslava nového společného měsíce – zobrazí se týden po dosažení, dokud ji nezavřete. */
-export function MonthCelebration({ stats, startDate, hasUnlockedSurprise }: Props) {
+export function MonthCelebration({ stats, startDate }: Props) {
   const key = `olw-celebrated:${startDate}:${stats.fullMonths}`;
   const eligible = stats.started && stats.fullMonths >= 1 && stats.extraDays <= 6;
   const [visible, setVisible] = useState(false);
@@ -82,11 +81,6 @@ export function MonthCelebration({ stats, startDate, hasUnlockedSurprise }: Prop
           {formatDate(stats.lastMonthiversary)} · <span className="tabular-nums">{stats.daysTogether}</span>{" "}
           {dny(stats.daysTogether)} spolu a každý z nich stál za to.
         </p>
-        {hasUnlockedSurprise && (
-          <Link href="/surprises" className="btn mt-4 min-h-11 bg-white px-5 py-2 text-[0.9375rem] text-rose-ink">
-            Mrkni do překvapení
-          </Link>
-        )}
       </div>
     </section>
   );

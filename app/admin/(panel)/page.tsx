@@ -16,7 +16,7 @@ export default async function AdminHomePage() {
   const stats = [
     { label: "Nová rande", value: overview.newPlans, href: "/admin/plans?status=new", highlight: overview.newPlans > 0 },
     { label: "Vzkazy", value: overview.notes, href: "/admin/notes" },
-    { label: "Překvapení", value: overview.surprises, href: "/admin/surprises" },
+    { label: "Setkání", value: overview.meetups, href: "/together" },
     { label: "Přání splněno", value: `${overview.bucketDone}/${overview.bucket}`, href: "/admin/bucket-list" },
   ];
 

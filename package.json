@@ -12,7 +12,6 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "db:seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
     "vercel-build": "node scripts/migrate.mjs --if-configured && next build",
     "test": "node --test --experimental-strip-types --no-warnings tests/dates.test.ts",
     "build:pages": "node scripts/build-pages.mjs"

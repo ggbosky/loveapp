@@ -1,11 +1,10 @@
 import "server-only";
 import { sql, isDatabaseConfigured } from "@/lib/db";
 import type { Person } from "@/lib/people";
-import type { BucketItem, ComfortMessage, HeartEntry, Memory, PublicNote, PublicSurprise } from "./types";
+import type { BucketItem, ComfortMessage, HeartEntry, Meetup, Memory, PublicNote } from "./types";
 
 /*
  * Data pro přihlášené (Kája i Verča). Stránky, které je používají, nejdřív volají requireUser().
- *  - u překvapení se obsah vrací jen tehdy, když je odemčené,
  *  - odpovědi z Date Planneru se zde nečtou (jen v administraci).
  */
 
@@ -30,24 +29,6 @@ export function getPublicNotes(limit = 200): Promise<PublicNote[]> {
       WHERE is_published
       ORDER BY is_pinned DESC, created_at DESC
       LIMIT ${limit}`,
-  );
-}
-
-export function getPublicSurprises(): Promise<PublicSurprise[]> {
-  return safe("surprises", [], () =>
-    sql<PublicSurprise>`
-      WITH s AS (
-        SELECT *, (manually_unlocked
-                   OR (unlock_date IS NOT NULL AND unlock_date <= (now() AT TIME ZONE 'Europe/Prague')::date)
-                  ) AS unlocked
-        FROM surprises
-      )
-      SELECT id, title, hint,
-             unlock_date::text AS "unlockDate",
-             unlocked AS "isUnlocked",
-             CASE WHEN unlocked THEN content ELSE NULL END AS content
-      FROM s
-      ORDER BY unlocked DESC, unlock_date ASC NULLS LAST, created_at DESC`,
   );
 }
 
@@ -95,5 +76,13 @@ export function getMemories(limit = 200): Promise<Memory[]> {
       FROM memories
       ORDER BY memory_date DESC NULLS LAST, created_at DESC
       LIMIT ${limit}`,
+  );
+}
+
+export function getMeetups(): Promise<Meetup[]> {
+  return safe("meetups", [], () =>
+    sql<Meetup>`
+      SELECT id, author, start_date::text AS "startDate", end_date::text AS "endDate", place, note
+      FROM meetups ORDER BY start_date ASC`,
   );
 }

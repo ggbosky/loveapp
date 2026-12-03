@@ -7,7 +7,7 @@ import { notifyPerson } from "@/lib/notify";
 import { ADMIN_PERSON, otherPerson, past, personName, type Person } from "@/lib/people";
 import {
   bucketItemSchema, comfortSchema, firstError, heartEntrySchema, heartReplySchema, idSchema,
-  MAX_PHOTO_BYTES, memorySchema, PHOTO_TYPES, userNoteSchema,
+  MAX_PHOTO_BYTES, meetupSchema, memorySchema, PHOTO_TYPES, userNoteSchema,
 } from "@/lib/validation";
 import { failure, success, type ActionState } from "./state";
 
@@ -213,6 +213,31 @@ export async function deleteWish(_prev: ActionState, formData: FormData): Promis
     if (!id) return failure("Neplatný záznam.");
     await sql`DELETE FROM bucket_items WHERE id = ${id} AND (author = ${user} OR ${canDelete(user)})`;
     refresh("/bucket-list");
+    return success("Smazáno.");
+  });
+}
+
+/* --- Setkání (vztah na dálku) --- */
+
+export async function addMeetup(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return run("meetup", async (user) => {
+    const parsed = meetupSchema.safeParse(fields(formData));
+    if (!parsed.success) return failure(firstError(parsed.error));
+    const m = parsed.data;
+    await sql`INSERT INTO meetups (author, start_date, end_date, place, note)
+              VALUES (${user}, ${m.startDate}::date, ${m.endDate}::date, ${m.place}, ${m.note})`;
+    refresh("/together");
+    await notifyPerson(otherPerson(user), `${personName(user)} ${past(user, "přidal")} naše další setkání`, "Mrkni, kdy se uvidíte.", "/together");
+    return success("Setkání přidáno. Už aby to bylo!");
+  });
+}
+
+export async function deleteMeetup(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  return run("meetup-delete", async (user) => {
+    const id = getId(formData);
+    if (!id) return failure("Neplatný záznam.");
+    await sql`DELETE FROM meetups WHERE id = ${id} AND (author = ${user} OR ${canDelete(user)})`;
+    refresh("/together");
     return success("Smazáno.");
   });
 }

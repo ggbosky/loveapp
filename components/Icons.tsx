@@ -124,3 +124,9 @@ export const PlusIcon = (p: IconProps) => (
     <path d="M12 5v14M5 12h14" />
   </Base>
 );
+
+export const PlaneIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M10.5 13.5 4 11l1.5-1.5 7 .5 4-4.5c.9-.9 2.6-1.2 3.2-.6.6.6.3 2.3-.6 3.2L14.5 12.6l.5 7-1.5 1.5-2.5-6.5-3 2.6.3 2.3-1.1 1.1-1.6-3.3-3.3-1.6L3.4 14.6l2.3.3z" />
+  </Base>
+);

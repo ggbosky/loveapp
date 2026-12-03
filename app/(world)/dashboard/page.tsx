@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TogetherSection } from "@/components/world/TogetherSection";
 import { PlanDateButton } from "@/components/world/PlanDateButton";
-import { ChevronRightIcon, GiftIcon, HeartOutlineIcon, LockIcon, NoteIcon, PhotoIcon, SettingsIcon, StarIcon } from "@/components/Icons";
+import { ChevronRightIcon, HeartOutlineIcon, NoteIcon, PhotoIcon, PlaneIcon, SettingsIcon, StarIcon } from "@/components/Icons";
 import { Byline } from "@/components/world/Avatar";
 import { getCurrentUser } from "@/lib/auth";
 import { ADMIN_PERSON, PEOPLE, otherPerson } from "@/lib/people";
 import { MiniHeart } from "@/components/Heart";
 import { getSettings } from "@/lib/data/settings";
-import { getBucketItems, getHeartEntries, getMemories, getPublicNotes, getPublicSurprises } from "@/lib/data/public";
-import { todayISO } from "@/lib/dates";
-import { formatDate, formatDateLong } from "@/lib/format";
+import { getBucketItems, getHeartEntries, getMemories, getMeetups, getPublicNotes } from "@/lib/data/public";
+import { diffInDays, parseISODate, todayISO } from "@/lib/dates";
+import { dny, formatDate, formatDateLong } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Náš svět" };
 
@@ -24,11 +24,11 @@ function WidgetTitle({ icon, label }: { icon: React.ReactNode; label: string }) 
 }
 
 export default async function DashboardPage() {
-  const [me, settings, notes, surprises, bucket, heart, memories] = await Promise.all([
+  const [me, settings, notes, meetups, bucket, heart, memories] = await Promise.all([
     getCurrentUser(),
     getSettings(),
     getPublicNotes(1),
-    getPublicSurprises(),
+    getMeetups(),
     getBucketItems(),
     getHeartEntries(1),
     getMemories(1),
@@ -37,9 +37,9 @@ export default async function DashboardPage() {
   const lastHeart = heart[0];
   const memory = memories[0];
 
-  const unlocked = surprises.filter((s) => s.isUnlocked);
-  const nextLocked = surprises.find((s) => !s.isUnlocked && s.unlockDate);
-  const lockedCount = surprises.length - unlocked.length;
+  const today = todayISO();
+  const nextMeetup = meetups.find((m) => (m.endDate ?? m.startDate) >= today);
+  const daysToMeetup = nextMeetup ? diffInDays(parseISODate(today)!, parseISODate(nextMeetup.startDate)!) : null;
   const done = bucket.filter((b) => b.isDone).length;
   const nextWish = bucket.find((b) => !b.isDone);
   const note = notes[0];
@@ -63,7 +63,31 @@ export default async function DashboardPage() {
         </div>
       </header>
 
-      <TogetherSection startDate={settings.startDate} serverToday={todayISO()} hasUnlockedSurprise={unlocked.length > 0}>
+      <TogetherSection startDate={settings.startDate} serverToday={today}>
+        <Link href="/together" className="card mt-4 flex items-center gap-4 p-5 transition-transform active:scale-[0.98]">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-petal text-rose">
+            <PlaneIcon size={28} strokeWidth={1.8} />
+          </span>
+          <span className="min-w-0 flex-1">
+            {nextMeetup && daysToMeetup !== null ? (
+              <>
+                <span className="block font-display text-[1.375rem] leading-tight font-extrabold">
+                  {daysToMeetup <= 0 ? "Jsme spolu!" : <>Uvidíme se za <span className="tabular-nums">{daysToMeetup}</span> {dny(daysToMeetup)}</>}
+                </span>
+                <span className="mt-0.5 block truncate text-sm text-muted tabular-nums">
+                  {formatDateLong(nextMeetup.startDate)}
+                  {nextMeetup.place ? ` · ${nextMeetup.place}` : ""}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="block font-display text-[1.1875rem] leading-tight font-extrabold">Kdy se zase uvidíme?</span>
+                <span className="mt-0.5 block text-sm text-muted">Přidej další setkání a začne odpočet</span>
+              </>
+            )}
+          </span>
+          <ChevronRightIcon size={18} className="text-muted" />
+        </Link>
         <PlanDateButton />
       </TogetherSection>
 
@@ -125,32 +149,12 @@ export default async function DashboardPage() {
           )}
         </Link>
 
-        <div className="grid grid-cols-2 gap-3">
-          {/* Surprise Box */}
-          <Link href="/surprises" className="card flex min-h-[168px] flex-col p-4 transition-transform active:scale-[0.97]">
-            <WidgetTitle icon={<GiftIcon size={18} />} label="Překvapení" />
-            <div className="mt-auto">
-              {surprises.length === 0 ? (
-                <p className="text-sm text-muted">Zatím prázdno</p>
-              ) : (
-                <>
-                  <p className="font-display text-[2.25rem] leading-none font-extrabold tabular-nums">{unlocked.length}</p>
-                  <p className="mt-1 text-sm font-semibold">{unlocked.length === 1 ? "otevřené" : "otevřených"}</p>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-muted tabular-nums">
-                    <LockIcon size={12} />
-                    {nextLocked ? `další ${formatDate(nextLocked.unlockDate).replace(/ \d{4}$/, "")}` : `${lockedCount} čeká`}
-                  </p>
-                </>
-              )}
-            </div>
-          </Link>
-
-          {/* Bucket List */}
-          <Link href="/bucket-list" className="card flex min-h-[168px] flex-col p-4 transition-transform active:scale-[0.97]">
+        {/* Bucket List */}
+          <Link href="/bucket-list" className="card flex flex-col p-5 transition-transform active:scale-[0.98]">
             <WidgetTitle icon={<StarIcon size={18} />} label="Naše přání" />
-            <div className="mt-auto">
+            <div className="mt-3">
               {bucket.length === 0 ? (
-                <p className="text-sm text-muted">Zatím prázdno</p>
+                <p className="text-[0.9375rem] text-muted">Co chceme spolu zažít? Přidejte první přání.</p>
               ) : (
                 <>
                   <p className="font-display text-[2.25rem] leading-none font-extrabold tabular-nums">
@@ -165,7 +169,6 @@ export default async function DashboardPage() {
               )}
             </div>
           </Link>
-        </div>
 
         {nextWish && (
           <Link href="/bucket-list" className="card flex items-center gap-3 p-4 transition-transform active:scale-[0.98]">

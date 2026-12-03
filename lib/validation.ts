@@ -77,14 +77,6 @@ export const noteSchema = z.object({
   isPinned: checkbox,
 });
 
-export const surpriseSchema = z.object({
-  title: z.string().trim().min(1, "Vyplňte název.").max(120),
-  hint: optionalText(200),
-  content: z.string().trim().min(1, "Vyplňte obsah překvapení.").max(3000),
-  unlockDate: z.union([isoDate, z.literal("")]).optional().transform((v) => (v ? v : null)),
-  manuallyUnlocked: checkbox,
-});
-
 export const bucketItemSchema = z.object({
   title: z.string().trim().min(1, "Vyplňte přání.").max(140),
   description: optionalText(500),
@@ -130,3 +122,12 @@ export const memorySchema = z.object({
 
 export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const MAX_PHOTO_BYTES = 3_500_000;
+
+export const meetupSchema = z
+  .object({
+    startDate: isoDate,
+    endDate: z.union([isoDate, z.literal("")]).optional().transform((v) => (v ? v : null)),
+    place: optionalText(120),
+    note: optionalText(1000),
+  })
+  .refine((m) => !m.endDate || m.endDate >= m.startDate, { message: "Konec nemůže být před začátkem.", path: ["endDate"] });

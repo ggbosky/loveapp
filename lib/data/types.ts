@@ -4,16 +4,6 @@ export type Settings = { welcomeMessage: string; startDate: string };
 
 export type PublicNote = { id: number; author: Person; body: string; signature: string | null; isPinned: boolean; createdAt: string };
 
-/** Veřejný tvar překvapení – `content` je vyplněný pouze u odemčených. */
-export type PublicSurprise = {
-  id: number;
-  title: string;
-  hint: string | null;
-  unlockDate: string | null;
-  isUnlocked: boolean;
-  content: string | null;
-};
-
 export type BucketItem = {
   id: number;
   author: Person;
@@ -25,17 +15,6 @@ export type BucketItem = {
 };
 
 export type AdminNote = PublicNote & { isPublished: boolean };
-
-export type AdminSurprise = {
-  id: number;
-  title: string;
-  hint: string | null;
-  content: string;
-  unlockDate: string | null;
-  manuallyUnlocked: boolean;
-  isUnlocked: boolean;
-  createdAt: string;
-};
 
 export type PlanStatus = "new" | "planned" | "done" | "archived";
 
@@ -83,4 +62,13 @@ export type Memory = {
   memoryDate: string | null;
   hasPhoto: boolean;
   createdAt: string;
+};
+
+export type Meetup = {
+  id: number;
+  author: Person;
+  startDate: string;
+  endDate: string | null;
+  place: string | null;
+  note: string | null;
 };
