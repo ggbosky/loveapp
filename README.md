@@ -46,6 +46,13 @@ Tajné hodnoty patří jen do `.env.local` (je v `.gitignore`) a do Vercel Envir
 5. Otevřete `/admin`, přihlaste se a upravte vzkaz, datum začátku, vzkazy, překvapení a přání.
    Na iPhonu: Safari → Sdílet → *Přidat na plochu*.
 
+## Statická ukázka na GitHub Pages
+
+GitHub Pages umí jen statické soubory, proto je tam **ukázková verze**: smyšlená data, Planner ukládá
+jen do prohlížeče a administrace chybí. Sestaví ji `npm run build:pages` (viz `pages-demo/README.md`)
+a workflow `.github/workflows/pages.yml` ji po každém pushi nahraje do větve `gh-pages`.
+Adresa: `https://<uživatel>.github.io/<repozitář>/`.
+
 ## Bezpečnost
 
 - Veřejné stránky čtou jen veřejná data (`lib/data/public.ts`): publikované vzkazy, u překvapení obsah
