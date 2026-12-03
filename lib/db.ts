@@ -35,6 +35,11 @@ async function createExecutor(): Promise<Executor> {
  */
 export async function sql<T = Row>(strings: TemplateStringsArray, ...values: unknown[]): Promise<T[]> {
   const text = strings.reduce((acc, part, i) => acc + "$" + i + part);
+  // Bez databáze aplikace jde otevřít: čtení vrací prázdno, zápis skončí srozumitelnou chybou.
+  if (!isDatabaseConfigured()) {
+    if (/^\s*(SELECT|WITH)\b/i.test(text)) return [];
+    throw new Error(NO_DATABASE_MESSAGE);
+  }
   executor ??= createExecutor();
   try {
     const run = await executor;
@@ -45,6 +50,8 @@ export async function sql<T = Row>(strings: TemplateStringsArray, ...values: unk
     throw error;
   }
 }
+
+export const NO_DATABASE_MESSAGE = "Zatím není připojená databáze, takže se nic neuloží.";
 
 /** DATABASE_URL, případně názvy, které používá integrace Neon / Vercel Postgres. */
 export function databaseUrl() {

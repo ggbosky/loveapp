@@ -44,5 +44,5 @@ export async function getAdminOverview() {
       (SELECT count(*)::int FROM meetups) AS meetups,
       (SELECT count(*)::int FROM bucket_items) AS bucket,
       (SELECT count(*)::int FROM bucket_items WHERE is_done) AS "bucketDone"`;
-  return row;
+  return row ?? { newPlans: 0, plans: 0, notes: 0, meetups: 0, bucket: 0, bucketDone: 0 };
 }

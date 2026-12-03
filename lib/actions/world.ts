@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCurrentUser, requireUser } from "@/lib/auth";
-import { sql } from "@/lib/db";
+import { isDatabaseConfigured, NO_DATABASE_MESSAGE, sql } from "@/lib/db";
 import { notifyPerson } from "@/lib/notify";
 import { ADMIN_PERSON, otherPerson, past, personName, type Person } from "@/lib/people";
 import {
@@ -21,6 +21,7 @@ async function run(label: string, action: (user: Person) => Promise<ActionState>
     return await action(user);
   } catch (error) {
     console.error(`[world:${label}]`, error);
+    if (!isDatabaseConfigured()) return failure(NO_DATABASE_MESSAGE);
     return failure("Něco se nepovedlo. Zkus to prosím znovu.");
   }
 }

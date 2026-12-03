@@ -3,7 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { sql } from "@/lib/db";
+import { isDatabaseConfigured, sql } from "@/lib/db";
 import { ADMIN_PERSON, isPerson, type Person } from "@/lib/people";
 
 export const SESSION_COOKIE = "olw_session";
@@ -67,27 +67,38 @@ export async function login(person: Person, password: string): Promise<LoginResu
   return startSession(person);
 }
 
+function cookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_DAYS * 24 * 60 * 60,
+  } as const;
+}
+
+/** Bez databáze (a bez hesel) si pamatujeme jen vybraný profil v cookie. */
+const NO_DB_PREFIX = "nodb.";
+
 async function startSession(person: Person): Promise<LoginResult> {
+  if (!isDatabaseConfigured()) {
+    (await cookies()).set(SESSION_COOKIE, NO_DB_PREFIX + person, cookieOptions());
+    return { ok: true };
+  }
   const token = randomBytes(32).toString("base64url");
   await sql`DELETE FROM admin_sessions WHERE expires_at < now()`;
   await sql`
     INSERT INTO admin_sessions (token_hash, person, expires_at)
     VALUES (${tokenHash(token)}, ${person}, now() + make_interval(days => ${SESSION_DAYS}))`;
 
-  (await cookies()).set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_DAYS * 24 * 60 * 60,
-  });
+  (await cookies()).set(SESSION_COOKIE, token, cookieOptions());
   return { ok: true };
 }
 
 export async function logout() {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
-  if (token) await sql`DELETE FROM admin_sessions WHERE token_hash = ${tokenHash(token)}`;
+  if (token && isDatabaseConfigured()) await sql`DELETE FROM admin_sessions WHERE token_hash = ${tokenHash(token)}`;
   store.delete(SESSION_COOKIE);
 }
 
@@ -95,6 +106,10 @@ export async function logout() {
 export const getCurrentUser = cache(async (): Promise<Person | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token || token.length > 100) return null;
+  if (!isDatabaseConfigured()) {
+    const person = token.startsWith(NO_DB_PREFIX) ? token.slice(NO_DB_PREFIX.length) : null;
+    return !passwordsEnabled() && isPerson(person) ? person : null;
+  }
   try {
     const [row] = await sql<{ person: string }>`
       SELECT person FROM admin_sessions WHERE token_hash = ${tokenHash(token)} AND expires_at > now()`;

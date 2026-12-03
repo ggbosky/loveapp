@@ -1,6 +1,6 @@
 "use server";
 
-import { sql } from "@/lib/db";
+import { isDatabaseConfigured, NO_DATABASE_MESSAGE, sql } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { notifyPerson } from "@/lib/notify";
 import { ADMIN_PERSON, otherPerson, past, personName } from "@/lib/people";
@@ -39,6 +39,7 @@ export async function submitDatePlan(input: DatePlanInput & { website?: string }
     return { ok: true };
   } catch (error) {
     console.error("[planner] Uložení selhalo:", error);
+    if (!isDatabaseConfigured()) return { ok: false, error: NO_DATABASE_MESSAGE };
     return { ok: false, error: "Rande se nepodařilo uložit. Zkus to prosím znovu za chvilku." };
   }
 }

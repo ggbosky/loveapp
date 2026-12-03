@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
-import { sql } from "@/lib/db";
+import { isDatabaseConfigured, NO_DATABASE_MESSAGE, sql } from "@/lib/db";
 import {
   bucketItemSchema, firstError, idSchema, noteSchema, planUpdateSchema, settingsSchema,
 } from "@/lib/validation";
@@ -21,6 +21,7 @@ async function guarded(label: string, run: () => Promise<ActionState>): Promise<
     return await run();
   } catch (error) {
     console.error(`[admin:${label}]`, error);
+    if (!isDatabaseConfigured()) return failure(NO_DATABASE_MESSAGE);
     return failure("Uložení se nepodařilo. Zkuste to prosím znovu.");
   }
 }
