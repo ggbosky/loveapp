@@ -1,0 +1,51 @@
+import "server-only";
+import { neon } from "@neondatabase/serverless";
+
+type Row = Record<string, unknown>;
+type Executor = (text: string, values: unknown[]) => Promise<Row[]>;
+
+let executor: Promise<Executor> | null = null;
+
+function isLocalDatabase(url: string) {
+  return /@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(url) || process.env.DATABASE_DRIVER === "pg";
+}
+
+async function createExecutor(): Promise<Executor> {
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL není nastavená. Doplňte ji do .env.local nebo do Vercel Environment Variables.");
+  }
+
+  // Lokální vývoj proti běžnému Postgresu – klasický TCP pool.
+  if (isLocalDatabase(url)) {
+    const { Pool } = await import("pg");
+    const pool = new Pool({ connectionString: url, max: 5 });
+    return async (text, values) => (await pool.query(text, values)).rows;
+  }
+
+  // Produkce (Vercel + Neon) – bezstavový HTTP driver, ideální pro serverless.
+  const client = neon(url);
+  return async (text, values) => (await client.query(text, values)) as Row[];
+}
+
+/**
+ * Tagged template pro parametrizované dotazy:
+ *   const rows = await sql<Note>`SELECT * FROM notes WHERE id = ${id}`;
+ * Hodnoty se vždy posílají jako parametry ($1, $2…), nikdy se nevkládají do textu.
+ */
+export async function sql<T = Row>(strings: TemplateStringsArray, ...values: unknown[]): Promise<T[]> {
+  const text = strings.reduce((acc, part, i) => acc + "$" + i + part);
+  executor ??= createExecutor();
+  try {
+    const run = await executor;
+    return (await run(text, values)) as T[];
+  } catch (error) {
+    // Při chybě inicializace dovolíme příští pokus vytvořit spojení znovu.
+    if (error instanceof Error && error.message.startsWith("DATABASE_URL")) executor = null;
+    throw error;
+  }
+}
+
+export function isDatabaseConfigured() {
+  return Boolean(process.env.DATABASE_URL);
+}
