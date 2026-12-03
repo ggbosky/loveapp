@@ -5,7 +5,7 @@ import { loginAction } from "@/lib/actions/auth";
 import { PEOPLE, PERSONS, type Person } from "@/lib/people";
 import { Avatar } from "@/components/world/Avatar";
 
-export function LoginForm() {
+export function LoginForm({ withPassword }: { withPassword: boolean }) {
   const [state, action, pending] = useActionState(loginAction, null);
   const [person, setPerson] = useState<Person | null>(null);
 
@@ -13,13 +13,16 @@ export function LoginForm() {
     <form action={action} className="space-y-5">
       <fieldset>
         <legend className="label text-center">Kdo jsi?</legend>
-        <div className="grid grid-cols-2 gap-3" role="radiogroup">
+        <div className="grid grid-cols-2 gap-3" role={withPassword ? "radiogroup" : undefined}>
           {PERSONS.map((p) => (
             <button
               key={p}
-              type="button"
-              role="radio"
-              aria-checked={person === p}
+              type={withPassword ? "button" : "submit"}
+              name={withPassword ? undefined : "person"}
+              value={withPassword ? undefined : p}
+              disabled={!withPassword && pending}
+              role={withPassword ? "radio" : undefined}
+              aria-checked={withPassword ? person === p : undefined}
               onClick={() => setPerson(p)}
               className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-[1.375rem] border-2 bg-white shadow-[var(--shadow-soft)] transition-all active:scale-[0.97] ${
                 person === p ? "border-rose" : "border-transparent"
@@ -31,9 +34,9 @@ export function LoginForm() {
           ))}
         </div>
       </fieldset>
-      <input type="hidden" name="person" value={person ?? ""} />
+      {withPassword && <input type="hidden" name="person" value={person ?? ""} />}
 
-      {person && (
+      {withPassword && person && (
         <div className="animate-rise">
           <label className="block">
             <span className="label">Heslo</span>
@@ -48,9 +51,13 @@ export function LoginForm() {
         </p>
       )}
 
-      <button type="submit" disabled={pending || !person} className="btn btn-primary w-full">
-        {pending ? "Otevírám…" : person ? `Jsem ${PEOPLE[person].name}` : "Vyber se"}
-      </button>
+      {withPassword ? (
+        <button type="submit" disabled={pending || !person} className="btn btn-primary w-full">
+          {pending ? "Otevírám…" : person ? `Jsem ${PEOPLE[person].name}` : "Vyber se"}
+        </button>
+      ) : (
+        pending && <p className="text-center text-sm text-muted">Otevírám…</p>
+      )}
     </form>
   );
 }

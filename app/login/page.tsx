@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, passwordsEnabled } from "@/lib/auth";
 import { HeartGlyph } from "@/components/Heart";
 import { LoginForm } from "./LoginForm";
 
@@ -14,9 +14,9 @@ export default async function LoginPage() {
       <div className="mb-8 text-center">
         <HeartGlyph size={64} className="mx-auto" />
         <h1 className="mt-4 text-[2rem] leading-tight">Náš malý svět</h1>
-        <p className="mt-1 text-[0.9375rem] text-muted">Jen pro nás dva. Přihlásíš se jen jednou.</p>
+        <p className="mt-1 text-[0.9375rem] text-muted">Jen pro nás dva. Vyber se a jsi tam.</p>
       </div>
-      <LoginForm />
+      <LoginForm withPassword={passwordsEnabled()} />
     </main>
   );
 }

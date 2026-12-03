@@ -34,7 +34,14 @@ async function clientIp(): Promise<string> {
 
 export type LoginResult = { ok: true } | { ok: false; error: string };
 
+/** Hesla jsou zatím vypnutá – stačí vybrat profil. Zapnou se proměnnou LOGIN_PASSWORDS=on. */
+export function passwordsEnabled() {
+  return process.env.LOGIN_PASSWORDS === "on";
+}
+
 export async function login(person: Person, password: string): Promise<LoginResult> {
+  if (!passwordsEnabled()) return startSession(person);
+
   if (!passwordFor(person)) {
     return {
       ok: false,
@@ -56,9 +63,13 @@ export async function login(person: Person, password: string): Promise<LoginResu
     return { ok: false, error: "Tohle heslo nesedí." };
   }
 
+  await sql`DELETE FROM admin_login_attempts WHERE ip = ${ip} OR created_at < now() - interval '1 day'`;
+  return startSession(person);
+}
+
+async function startSession(person: Person): Promise<LoginResult> {
   const token = randomBytes(32).toString("base64url");
   await sql`DELETE FROM admin_sessions WHERE expires_at < now()`;
-  await sql`DELETE FROM admin_login_attempts WHERE ip = ${ip} OR created_at < now() - interval '1 day'`;
   await sql`
     INSERT INTO admin_sessions (token_hash, person, expires_at)
     VALUES (${tokenHash(token)}, ${person}, now() + make_interval(days => ${SESSION_DAYS}))`;

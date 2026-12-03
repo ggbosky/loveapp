@@ -3,7 +3,8 @@
 Osobní romantická webová aplikace pro dva – **Káju** a **Verču**. iPhone-first, Next.js 16 (App Router),
 TypeScript, Tailwind CSS 4 a Neon Postgres.
 
-Do aplikace se přihlašuje heslem (každý má svoje, přihlášení vydrží půl roku). U všeho je vidět, kdo to přidal.
+Při přihlášení se jen vybere profil (Kája / Verča), přihlášení vydrží půl roku. Hesla se zapnou proměnnou
+`LOGIN_PASSWORDS=on` (pak platí `KAJA_PASSWORD` a `VERCA_PASSWORD`). U všeho je vidět, kdo to přidal.
 
 - **`/`** – úvodní obrazovka se srdcem a osobním vzkazem (upravitelný v administraci)
 - **`/dashboard`** – počítadlo dní a celých kalendářních měsíců, srdíčková osa měsíců, velké tlačítko na rande, widgety
@@ -35,6 +36,7 @@ TCP driver `pg`, v produkci bezstavový HTTP driver `@neondatabase/serverless`.
 | Proměnná | Popis |
 | --- | --- |
 | `DATABASE_URL` | Connection string z Neonu (pooled, `sslmode=require`) |
+| `LOGIN_PASSWORDS` | `on` = vyžadovat hesla; bez ní stačí vybrat profil |
 | `KAJA_PASSWORD` | Kájovo heslo (Kája má i administraci). Starší název `ADMIN_PASSWORD` funguje také. |
 | `VERCA_PASSWORD` | Verčino heslo |
 | `NTFY_TOPIC_KAJA`, `NTFY_TOPIC_VERCA` | Volitelné: upozornění na telefon přes aplikaci **ntfy**, když ten druhý něco přidá nebo potřebuje obejmout. Téma = dlouhý náhodný název, ke kterému se v ntfy přihlásíte. Posílá se jen obecná zpráva, nikdy obsah. |

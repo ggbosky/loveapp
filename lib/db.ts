@@ -11,7 +11,7 @@ function isLocalDatabase(url: string) {
 }
 
 async function createExecutor(): Promise<Executor> {
-  const url = process.env.DATABASE_URL;
+  const url = databaseUrl();
   if (!url) {
     throw new Error("DATABASE_URL není nastavená. Doplňte ji do .env.local nebo do Vercel Environment Variables.");
   }
@@ -46,6 +46,11 @@ export async function sql<T = Row>(strings: TemplateStringsArray, ...values: unk
   }
 }
 
+/** DATABASE_URL, případně názvy, které používá integrace Neon / Vercel Postgres. */
+export function databaseUrl() {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL_UNPOOLED || undefined;
+}
+
 export function isDatabaseConfigured() {
-  return Boolean(process.env.DATABASE_URL);
+  return Boolean(databaseUrl());
 }
