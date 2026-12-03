@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/loveapp/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/loveapp/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+a:"/loveapp/_next/static/chunks/0wzay9c0p0bx5.js"
+b:I[40140,["$2","$a"],"BottomNav"]
+11:"/loveapp/_next/static/chunks/3nah2rsym5e11.js"
+12:I[37438,["$2","$a","$11"],"MemoryForm"]
+13:I[51600,["$2","$a","$11"],"ActionForm"]
+14:I[89449,["$2","$a","$11"],"deleteMemory"]
+15:I[3693,["$2","$a","$11"],"SubmitButton"]
+16:I[97367,["$2"],"OutletBoundary"]
+17:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$2"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:I[27201,["$2"],"IconMark"]
+:HL["/loveapp/_next/static/chunks/3m7d6q4xqxjvq.css","style"]
+8:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","header",null,{"className":"animate-rise pt-5 pb-5","children":[["$","p",null,{"className":"eyebrow","children":"Vzpomínky"}],["$","h1",null,{"className":"text-[2.125rem] leading-tight","children":"Naše fotečky"}],["$","p",null,{"className":"mt-1.5 text-[0.9375rem] leading-relaxed text-muted","children":"Společné chvilky, na které nechceme zapomenout."}]]}],["$","$L12",null,{"today":"2026-12-03"}],["$","div",null,{"className":"mt-6","children":["$","ul",null,{"className":"space-y-4","children":[["$","li","1",{"className":"card overflow-hidden","children":[false,["$","div",null,{"className":"p-5","children":[["$","p",null,{"className":"text-sm font-semibold text-rose-ink tabular-nums","children":"7. listopadu 2026"}],["$","h2",null,{"className":"mt-0.5 text-[1.375rem] leading-tight","children":"Naše první procházka"}],["$","p",null,{"className":"mt-2 text-[0.9375rem] leading-relaxed whitespace-pre-line","children":"Byla zima a ty jsi mi dal svoji šálu."}],["$","div",null,{"className":"mt-3 flex items-center justify-between","children":[["$","span",null,{"className":"flex items-center gap-2 text-sm ","children":[["$","span",null,{"aria-hidden":true,"className":"inline-grid shrink-0 place-items-center rounded-full font-display font-extrabold text-white","style":{"width":24,"height":24,"background":"#FF2D55","fontSize":11.040000000000001},"children":"V"}],["$","span",null,{"className":"font-semibold","style":{"color":"#FF2D55"},"children":"Verča"}],"$undefined"]}],["$","$L13",null,{"action":"$14","confirmMessage":"Smazat vzpomínku i s fotkou?","quiet":true,"children":[["$","input",null,{"type":"hidden","name":"id","value":1}],["$","$L15",null,{"variant":"ghost","pendingLabel":"Mažu…","className":"min-h-11 px-2 py-1 text-sm font-semibold text-muted","children":"Smazat"}]]}]]}]]}]]}]]}]}]]}],[["$","script","script-0",{"src":"/loveapp/_next/static/chunks/3nah2rsym5e11.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}],"p":"$@19","v":null,"s":"$8"}}]]
+d:[["children",{"s":"memories","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@e","v":"$f","s":"$8"},"c":"$Q10"}]]
+9:[["children",{"s":"(world)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/loveapp/_next/static/chunks/0wzay9c0p0bx5.js","async":true}]],[["$","div",null,{"className":"mx-auto min-h-dvh w-full max-w-md px-4 pt-[env(safe-area-inset-top)] pb-[calc(6.5rem+env(safe-area-inset-bottom))]","children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center px-6 text-center","children":[["$","p",null,{"className":"eyebrow","children":"Our Little World"}],["$","h1",null,{"className":"mt-3 text-4xl","children":"Tady nic není"}],["$","p",null,{"className":"mt-2 text-muted","children":"Tahle stránka v našem světě neexistuje."}],["$","$L6",null,{"href":"/dashboard","className":"btn btn-primary mt-8","children":"Zpět domů"}]]}],[]]}],["$","p",null,{"className":"mt-12 text-center text-xs text-muted","children":"Ukázková verze · data jsou smyšlená a nic se neukládá"}]]}],["$","$Lb",null,{}]]]}],"p":"$@c","v":null,"s":"$8"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/loveapp/_next/static/chunks/3m7d6q4xqxjvq.css","precedence":"next"}],["$","script","script-0",{"src":"/loveapp/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"cs","className":"P3Ar6G_variable","children":["$","body",null,{"className":"min-h-dvh antialiased","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center px-6 text-center","children":[["$","p",null,{"className":"eyebrow","children":"Our Little World"}],["$","h1",null,{"className":"mt-3 text-4xl","children":"Tady nic není"}],["$","p",null,{"className":"mt-2 text-muted","children":"Tahle stránka v našem světě neexistuje."}],["$","$L6",null,{"href":"/dashboard","className":"btn btn-primary mt-8","children":"Zpět domů"}]]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#FDE6EC"}],["$","meta","3",{"name":"color-scheme","content":"light"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Vzpomínky · Our Little World"}],["$","meta","1",{"name":"description","content":"Náš malý svět – jen pro nás dva."}],["$","link","2",{"rel":"manifest","href":"/loveapp/manifest.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow, nocache"}],["$","meta","4",{"name":"googlebot","content":"noindex, nofollow, noimageindex"}],["$","meta","5",{"name":"format-detection","content":"telephone=no, date=no, address=no, email=no"}],["$","meta","6",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","7",{"name":"apple-mobile-web-app-title","content":"Our Little World"}],["$","meta","8",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","9",{"rel":"icon","href":"/loveapp/icon.svg?icon.2rhemxts8pxt5.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","10",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$8"}},"u":"$@20","b":"bltEtyhwebMjaQUnOgxxJ"}
+18:null
+8:300
+20:true
+8:C
+e:"$undefined"
+c:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"
