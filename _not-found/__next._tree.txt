@@ -1,4 +1,4 @@
 :HL["/loveapp/_next/static/chunks/3sgna_d58-ide.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"7dCSBuW0CqR--EZcX3kpB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"2wehMJ8t6mGuj4DsJu7up","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
