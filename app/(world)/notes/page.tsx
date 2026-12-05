@@ -24,7 +24,7 @@ export default async function NotesPage() {
 
       <ActionForm action={addNote} resetOnSuccess className="card mb-6 p-4">
         <label className="block">
-          <span className="sr-only">Vzkaz pro {to.name}</span>
+          <span className="sr-only">Vzkaz pro {to.accusative}</span>
           <textarea
             name="body"
             required
