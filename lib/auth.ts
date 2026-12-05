@@ -34,15 +34,9 @@ async function clientIp(): Promise<string> {
 
 export type LoginResult = { ok: true } | { ok: false; error: string };
 
-/**
- * Hesla platí, jakmile jsou nastavená KAJA_PASSWORD i VERCA_PASSWORD.
- * LOGIN_PASSWORDS=off je vypne (stačí vybrat profil), LOGIN_PASSWORDS=on je vynutí.
- */
+/** Hesla jsou vypnutá – stačí vybrat profil. Zapnou se proměnnou LOGIN_PASSWORDS=on. */
 export function passwordsEnabled() {
-  const mode = process.env.LOGIN_PASSWORDS;
-  if (mode === "off") return false;
-  if (mode === "on") return true;
-  return Boolean(passwordFor("kaja") && passwordFor("verca"));
+  return process.env.LOGIN_PASSWORDS === "on";
 }
 
 export async function login(person: Person, password: string): Promise<LoginResult> {
